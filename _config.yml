@@ -1,47 +1,46 @@
-# Basic Information 
+# Basic Information
 title: LIU, Jiazhen
 position: Ph.D. in Computer Science
 affiliation: CSE, HKUST
+affiliation_link: https://cse.hkust.edu.hk/
 email: jliugj (at) connect.ust.hk
+
+# Phrases cycled by the typing effect under your name ("I work on ...").
+# Delete the whole block to hide that line.
+typed_phrases:
+  - Multimodal Large Language Models
+  - Referring Segmentation
+  - Multimodal Reasoning
+  - Image Matching
 
 # Search Engine Optimization (SEO)
 # The following information is used to improve the website traffic from search engines, e.g., Google.
 keywords: ai multimodal learning image matching
 description: Liu Jiazhen's academic experience
-canonical: https://jiazhen-code.jiazhen.github.io
+canonical: https://jiazhen-code.github.io/about.me/
 
-# Links 
-# If you don't need one of them, you may delete the corresponding line.
+# Links
+# Each one becomes a button under your name. Delete or comment out a line to hide it.
 google_scholar: https://scholar.google.com/citations?user=yNTmAnsAAAAJ&hl=en
-cv_link: assets/files/curriculum_vitae.pdf
 github_link: https://github.com/jiazhen-code
-linkedin: #
+# cv_link: assets/files/curriculum_vitae.pdf
+# linkedin: https://www.linkedin.com/in/your-id
+# twitter: https://x.com/your-id
+# orcid: https://orcid.org/0000-0000-0000-0000
 
-# Images (e.g., your profile picture and your website's favicon) 
-# "favicon" and "favicon_dark" are used for the light and dark modes, respectively. 
+# Images (e.g., your profile picture and your website's favicon)
+# The favicon also appears as the logo in the top-left of the navigation bar.
 avatar: ./assets/img/avatar.png
 favicon: ./assets/img/favicon.png
 favicon_dark: ./assets/img/favicon-dark.png
 
-# Footnote
-# You may use the option to disable the footnote, "Powered by Jekyll and Minimal Light theme."
-enable_footnote: true
-
-# Auto Dark Mode
-# You may use the option to disable the automatic dark theme
+# Dark mode follows the visitor's system setting until they use the toggle in the top-right.
+# Set to false to always start in light mode.
 auto_dark_mode: true
-
-# Font
-# You can use this option to choose between Serif or Sans Serif fonts.
-font: "Sans Serif" # or "Sans Serif"
 
 # Google Analytics ID
 # Please remove this if you don't use Google Analytics
 google_analytics: G-1FJ6BRFR91
-
-# Use this project as a remote theme for GitHub Pages
-# See the guide here: https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-a-theme-to-your-github-pages-site-using-jekyll
-remote_theme: yaoyao-liu/minimal-light
 
 # The following files will be removed from the generated website.
 exclude:

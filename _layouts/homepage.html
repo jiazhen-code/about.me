@@ -1,109 +1,242 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+<html lang="{{ site.lang | default: 'en' }}"{% if site.auto_dark_mode == false %} data-auto-dark="false"{% endif %}>
   <head>
-    <title>{{ site.title }} | {{site.affiliation}}</title>
-
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ site.title }} | {{ site.affiliation }}</title>
     <meta name="description" content="{{ site.description }}">
-    {% if site.keywords %}
+    {%- if site.keywords %}
     <meta name="keywords" content="{{ site.keywords }}">
-    {% endif %}
-    {% if site.canonical %}
-    <link rel="canonical" href="{{ site.canonical }}"/>
-    {% endif %}
+    {%- endif %}
+    {%- if site.canonical %}
+    <link rel="canonical" href="{{ site.canonical }}">
+    <meta property="og:url" content="{{ site.canonical }}">
+    <meta property="og:image" content="{{ site.canonical | append: site.avatar | replace: '/./', '/' }}">
+    {%- endif %}
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="{{ site.title }}">
+    <meta property="og:description" content="{{ site.description }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#090c18" media="(prefers-color-scheme: dark)">
 
-    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
-    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
-    <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
+    <link rel="icon" media="(prefers-color-scheme: light)" href="{{ site.favicon }}" type="image/png">
+    <link rel="icon" media="(prefers-color-scheme: dark)" href="{{ site.favicon_dark | default: site.favicon }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ site.avatar }}">
 
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin=anonymous>
+    <script>
+      // Runs before first paint so the page never flashes the wrong theme.
+      (function () {
+        var d = document.documentElement, t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          var auto = d.getAttribute('data-auto-dark') !== 'false';
+          t = auto && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        d.setAttribute('data-theme', t);
+        d.classList.add('js');
+        // If main.js never runs (blocked, offline), drop the hidden-until-revealed state instead of leaving content invisible.
+        setTimeout(function () { if (!window.__siteReady) d.classList.remove('js'); }, 3500);
+      })();
+    </script>
 
-    {% if site.font == "Sans Serif" %}
-    <link rel="stylesheet" href="./assets/css/font_sans_serif.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/font.css">
-    {% endif %}
-    {% if site.auto_dark_mode %}
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/publications.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/style-no-dark-mode.css">
-    <link rel="stylesheet" href="./assets/css/publications-no-dark-mode.css">
-    {% endif %}
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/main.css?v={{ site.time | date: '%s' }}">
 
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": {{ site.title | jsonify }},
+        "jobTitle": {{ site.position | jsonify }},
+        "affiliation": { "@type": "Organization", "name": {{ site.affiliation | jsonify }} }
+        {%- if site.canonical %},
+        "url": {{ site.canonical | jsonify }},
+        "image": {{ site.canonical | append: site.avatar | replace: '/./', '/' | jsonify }}
+        {%- endif %},
+        "sameAs": [{% assign same = '' | split: '' %}{% if site.google_scholar %}{% assign same = same | push: site.google_scholar %}{% endif %}{% if site.github_link %}{% assign same = same | push: site.github_link %}{% endif %}{% if site.linkedin %}{% assign same = same | push: site.linkedin %}{% endif %}{% if site.twitter %}{% assign same = same | push: site.twitter %}{% endif %}{% if site.orcid %}{% assign same = same | push: site.orcid %}{% endif %}{% for s in same %}{{ s | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+      }
+    </script>
   </head>
+
   <body>
-    <div class="wrapper" style="font-size:16px;">
+    <a class="skip-link" href="#main">Skip to content</a>
+    {% include icons.html %}
+    <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
 
-      
-      <header>
-        
-        {% if site.avatar %}
-        <a class="image avatar"><img src="{{ site.avatar }}" alt="avatar" /></a>
-        {% endif %}
+    {%- comment -%}
+      index.md stays plain Markdown. Every <h2> section of the rendered page is cut out here and wrapped in a
+      <section>, which gives it a nav entry, an icon and its component styling without extra markup in index.md.
+      Date labels written as **[Oct 2026]** become <strong class="date"> for the timeline and award cards.
+    {%- endcomment -%}
+    {%- assign date_parts = content | split: '<strong>[' -%}
+    {%- capture page_html -%}{{ date_parts[0] }}{%- for part in date_parts offset: 1 -%}<strong class="date">{{ part | replace_first: ']</strong>', '</strong>' }}{%- endfor -%}{%- endcapture -%}
+    {%- assign chunks = page_html | split: '<h2' %}
 
-        <h1>{{ site.title }}</h1>
-
-        {% if site.position %}
-        <position style="font-size:1.10rem;">{{ site.position }}</position>
-        <br>
-        {% endif %}
-        {% if site.affiliation %}
-        <a href="{{ site.affiliation_link }}" rel="noopener"><autocolor>{{ site.affiliation }}</autocolor></a>
-        <br>
-        {% endif %}
-        {% if site.email %}
-        <email>{{ site.email }}</email>
-        {% endif %}
-
-        <div class="social-icons">
-        {% if site.google_scholar %}
-        <a style="margin: 0 5px 0 0" href="{{ site.google_scholar }}">
-          <i class="ai ai-google-scholar" style="font-size:1.2rem"></i>
-        </a>  
-        {% endif %}
-
-        <!-- {% if site.cv_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.cv_link }}">
-          <i class="ai ai-cv" style="font-size:1.3rem;"></i>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Back to top">
+          <img class="brand-logo" src="{{ site.favicon }}" alt="" width="26" height="26">
+          <span class="brand-name">{{ site.title }}</span>
         </a>
-        {% endif %} -->
+        <nav class="nav-links" aria-label="Sections">
+          <span class="nav-indicator" aria-hidden="true"></span>
+          {%- for chunk in chunks offset: 1 -%}
+            {%- assign head = chunk | split: '</h2>' | first -%}
+            {%- assign sid = head | split: 'id="' | last | split: '"' | first -%}
+            {%- assign head_parts = head | split: '>' -%}
+            {%- assign stitle = head | remove_first: head_parts[0] | remove_first: '>' | strip_html | strip %}
+          <a href="#{{ sid }}" title="{{ stitle }}">{{ stitle | split: ' ' | first }}</a>
+          {%- endfor %}
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          {% include icon.html name="sun" class="icon-sun" %}
+          {% include icon.html name="moon" class="icon-moon" %}
+        </button>
+      </div>
+      <span class="nav-progress" aria-hidden="true"></span>
+    </header>
 
-        {% if site.github_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.github_link }}">
-          <i class="fab fa-github"></i>
-        </a>
-        {% endif %}
-
-        {% if site.linkedin %}
-        <a style="margin: 0 5px 0 0" href="{{ site.linkedin }}">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        {% endif %}
-
-        {% if site.twitter %}
-        <a style="margin: 0 0 0 0" href="{{ site.twitter }}">
-          <i class="fab fa-twitter"></i>
-        </a>
-        {% endif %}
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-text">
+          {%- if site.position %}
+          <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>{{ site.position }}</p>
+          {%- endif %}
+          <h1 class="hero-name reveal" style="--d: 80ms">{{ site.title }}</h1>
+          {%- if site.affiliation %}
+          <p class="hero-affil reveal" style="--d: 160ms">
+            {% include icon.html name="building-2" %}
+            {%- if site.affiliation_link %}
+            <a href="{{ site.affiliation_link }}" target="_blank" rel="noopener">{{ site.affiliation }}</a>
+            {%- else %}
+            <span>{{ site.affiliation }}</span>
+            {%- endif %}
+          </p>
+          {%- endif %}
+          {%- if site.typed_phrases %}
+          <p class="hero-typed reveal" style="--d: 240ms">
+            <span class="typed-prefix">I work on</span>
+            <span class="typed-wrap"><span class="typed" aria-hidden="true" data-phrases="{{ site.typed_phrases | jsonify | escape }}">{{ site.typed_phrases[0] }}</span><span class="caret" aria-hidden="true"></span></span>
+            <span class="sr-only">{{ site.typed_phrases | join: ', ' }}</span>
+          </p>
+          {%- endif %}
+          <div class="hero-actions reveal" style="--d: 320ms">
+            {%- if site.google_scholar %}
+            <a class="btn btn-primary" href="{{ site.google_scholar }}" target="_blank" rel="noopener">{% include icon.html name="scholar" %}<span>Google Scholar</span></a>
+            {%- endif %}
+            {%- if site.github_link %}
+            <a class="btn" href="{{ site.github_link }}" target="_blank" rel="noopener">{% include icon.html name="github" %}<span>GitHub</span></a>
+            {%- endif %}
+            {%- if site.linkedin %}
+            <a class="btn" href="{{ site.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" %}<span>LinkedIn</span></a>
+            {%- endif %}
+            {%- if site.twitter %}
+            <a class="btn" href="{{ site.twitter }}" target="_blank" rel="noopener">{% include icon.html name="x-twitter" %}<span>Twitter</span></a>
+            {%- endif %}
+            {%- if site.orcid %}
+            <a class="btn" href="{{ site.orcid }}" target="_blank" rel="noopener">{% include icon.html name="orcid" %}<span>ORCID</span></a>
+            {%- endif %}
+            {%- if site.cv_link %}
+            <a class="btn" href="{{ site.cv_link }}" target="_blank" rel="noopener">{% include icon.html name="file-text" %}<span>CV</span></a>
+            {%- endif %}
+            {%- if site.email %}
+            <a class="btn" href="#main" data-email="{{ site.email }}">{% include icon.html name="mail" %}<span>Email</span></a>
+            {%- endif %}
+          </div>
+          {%- if site.email %}
+          <div class="hero-email reveal" style="--d: 400ms">
+            <span class="email-text">{{ site.email }}</span>
+            <button class="copy-btn" type="button" data-email="{{ site.email }}" aria-label="Copy email address" title="Copy email address">
+              {% include icon.html name="copy" class="icon-copy" %}
+              {% include icon.html name="check" class="icon-check" %}
+            </button>
+          </div>
+          {%- endif %}
         </div>
-        <br>
 
-      </header>
-      <section>
-
-      {{ content }}
-
-      <br>
-
+        {%- if site.avatar %}
+        <div class="hero-visual reveal" style="--d: 200ms">
+          <div class="avatar-wrap">
+            <span class="avatar-glow" aria-hidden="true"></span>
+            <span class="avatar-ring" aria-hidden="true"></span>
+            <img class="avatar" src="{{ site.avatar }}" alt="{{ site.title }}" width="400" height="400">
+            {%- comment -%} The three newest venues float around the avatar. {%- endcomment -%}
+            {%- for pub in site.data.publications.main limit: 3 -%}
+              {%- assign short = pub.conference_short | default: '' -%}
+              {%- assign venue = short | remove: 'Highlight' | remove: 'Oral' | remove: 'Spotlight' | strip -%}
+              {%- assign yr = pub.conference | split: ', ' | last | strip_html | remove: '.' | strip -%}
+              {%- assign yrn = yr | plus: 0 -%}
+              {%- if venue != '' %}
+            <span class="float-chip chip-{{ forloop.index }}" data-venue="{{ venue | downcase | replace: ' ', '-' }}" aria-hidden="true"><span class="dot"></span>{{ venue }}{% if yrn > 1900 %} {{ yr }}{% endif %}</span>
+              {%- endif -%}
+            {%- endfor %}
+          </div>
+        </div>
+        {%- endif %}
       </section>
-      <footer>
+
+      <div class="sections">
+        {{ chunks[0] }}
+        {%- for chunk in chunks offset: 1 -%}
+          {%- assign head = chunk | split: '</h2>' | first -%}
+          {%- assign body = chunk | remove_first: head | remove_first: '</h2>' -%}
+          {%- assign sid = head | split: 'id="' | last | split: '"' | first -%}
+          {%- case sid -%}
+            {%- when 'about-me', 'about', 'biography', 'bio' -%}{%- assign icon = 'user' -%}
+            {%- when 'research-interests', 'research', 'interests' -%}{%- assign icon = 'lightbulb' -%}
+            {%- when 'news', 'updates' -%}{%- assign icon = 'megaphone' -%}
+            {%- when 'publications', 'selected-publications', 'papers' -%}{%- assign icon = 'book-open' -%}
+            {%- when 'awards--honors', 'awards', 'honors', 'awards-and-honors' -%}{%- assign icon = 'trophy' -%}
+            {%- when 'services', 'service', 'academic-services' -%}{%- assign icon = 'handshake' -%}
+            {%- when 'education' -%}{%- assign icon = 'graduation-cap' -%}
+            {%- when 'experience', 'internships' -%}{%- assign icon = 'building-2' -%}
+            {%- when 'talks' -%}{%- assign icon = 'presentation' -%}
+            {%- else -%}{%- assign icon = 'sparkles' -%}
+          {%- endcase -%}
+          {%- if icon == 'megaphone' -%}
+            {%- assign body = body | replace: '<ul>', '<ul class="timeline">' | replace: '<li>', '<li class="reveal">' -%}
+          {%- elsif icon == 'trophy' -%}
+            {%- capture award_li -%}<li class="card award reveal"><span class="award-icon">{% include icon.html name="award" %}</span>{%- endcapture -%}
+            {%- assign body = body | replace: '<ul>', '<ul class="awards">' | replace: '<li>', award_li -%}
+          {%- elsif icon == 'lightbulb' -%}
+            {%- assign body = body | replace: '<ul>', '<ul class="interests">' | replace: '<li>', '<li class="card interest reveal">' -%}
+          {%- endif %}
+        <section class="block" data-section="{{ sid }}">
+          <div class="block-head reveal">
+            <span class="block-icon">{% include icon.html name=icon %}</span>
+            <h2{{ head }}</h2>
+            <span class="block-rule" aria-hidden="true"></span>
+          </div>
+          <div class="block-body{% unless body contains 'reveal' %} reveal{% endunless %}">
+            {{ body }}
+          </div>
+        </section>
+        {%- endfor %}
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="visitor-map">
         <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=080808&w=a&t=n&d=ZKvBN2lI4eV27uKnmlKjQJpiy5NB0StGD_yg9MMvgok&co=ffffff&cmo=3acc3a&cmn=ff5353&ct=808080"></script>
-      </footer>
-    </div>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
+      </div>
+      <p class="footer-note">&copy; {{ site.time | date: '%Y' }} {{ site.title }} &middot; Last updated {{ site.time | date: '%b %-d, %Y' }}</p>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="Back to top">{% include icon.html name="arrow-up" %}</button>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Figure preview">
+      <figure>
+        <img alt="">
+        <figcaption></figcaption>
+      </figure>
+      <button class="lightbox-close" type="button" aria-label="Close">{% include icon.html name="x" %}</button>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/js/main.js?v={{ site.time | date: '%s' }}" defer></script>
   </body>
 </html>
