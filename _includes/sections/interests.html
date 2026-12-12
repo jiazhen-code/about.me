@@ -1,0 +1,12 @@
+<ul class="interests">
+  {%- for item in site.data.profile.interests %}
+  {%- assign ic = item.icon | default: 'sparkles' %}
+  <li class="card interest reveal">
+    <span class="interest-icon">{% include icon.html name=ic %}</span>
+    <strong>{{ item.area | escape }}</strong>
+    {%- if item.topics.size > 0 %}
+    <div class="chips">{% for t in item.topics %}<span class="chip">{{ t | escape }}</span>{% endfor %}</div>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>

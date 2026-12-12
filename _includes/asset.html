@@ -1,0 +1,13 @@
+{%- comment -%}
+  Makes a stored asset path work from the homepage, which is served from /about.me/.
+  The admin saves uploads as /assets/img/x.webp, and a leading slash would point at the domain root,
+  so it is dropped; ./ prefixes and full URLs are handled too. Use inside a capture.
+{%- endcomment -%}
+{%- assign p = include.path | default: '' | strip -%}
+{%- assign head2 = p | slice: 0, 2 -%}
+{%- assign head1 = p | slice: 0, 1 -%}
+{%- if p contains '://' or head2 == '//' -%}{{ p }}
+{%- elsif head2 == './' -%}{{ p | slice: 2, p.size }}
+{%- elsif head1 == '/' -%}{{ p | slice: 1, p.size }}
+{%- else -%}{{ p }}
+{%- endif -%}

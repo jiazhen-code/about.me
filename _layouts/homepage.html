@@ -1,20 +1,51 @@
 <!DOCTYPE html>
+{%- comment -%}
+  Page content lives in _data/ and is edited at /admin/ (or directly in the files):
+  profile.yml (hero + about + interests), sections.yml (order, titles, custom sections),
+  news.yml, publications.yml, awards.yml, services.yml.
+{%- endcomment -%}
+{%- assign profile = site.data.profile -%}
+{%- assign name = profile.name | default: site.title -%}
+{%- capture avatar %}{% include asset.html path=profile.avatar %}{% endcapture -%}
+{%- assign avatar = avatar | strip -%}
+{%- capture cv %}{% include asset.html path=profile.links.cv %}{% endcapture -%}
+{%- assign cv = cv | strip -%}
+{%- assign site_root = site.canonical | default: '' -%}
+
+{%- comment -%} Sections that are not hidden and have something to show, in the order of sections.yml. {%- endcomment -%}
+{%- assign visible = '' | split: '' -%}
+{%- for s in site.data.sections -%}
+  {%- if s.hidden -%}{%- continue -%}{%- endif -%}
+  {%- case s.type -%}
+    {%- when 'about' -%}{%- assign has = profile.about | strip | size -%}
+    {%- when 'interests' -%}{%- assign has = profile.interests | size -%}
+    {%- when 'news' -%}{%- assign has = site.data.news | size -%}
+    {%- when 'publications' -%}{%- assign has = site.data.publications.main | size -%}
+    {%- when 'awards' -%}{%- assign has = site.data.awards | size -%}
+    {%- when 'services' -%}{%- assign has = site.data.services | size -%}
+    {%- when 'custom' -%}{%- assign has = s.body | strip | size -%}
+    {%- else -%}{%- assign has = 0 -%}
+  {%- endcase -%}
+  {%- if has > 0 -%}{%- assign visible = visible | push: s -%}{%- endif -%}
+{%- endfor %}
 <html lang="{{ site.lang | default: 'en' }}"{% if site.auto_dark_mode == false %} data-auto-dark="false"{% endif %}>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ site.title }} | {{ site.affiliation }}</title>
+    <title>{{ name }}{% if profile.affiliation %} | {{ profile.affiliation }}{% endif %}</title>
     <meta name="description" content="{{ site.description }}">
     {%- if site.keywords %}
     <meta name="keywords" content="{{ site.keywords }}">
     {%- endif %}
-    {%- if site.canonical %}
-    <link rel="canonical" href="{{ site.canonical }}">
-    <meta property="og:url" content="{{ site.canonical }}">
-    <meta property="og:image" content="{{ site.canonical | append: site.avatar | replace: '/./', '/' }}">
+    {%- if site_root != '' %}
+    <link rel="canonical" href="{{ site_root }}">
+    <meta property="og:url" content="{{ site_root }}">
+    {%- if avatar != '' %}
+    <meta property="og:image" content="{{ site_root }}{{ avatar }}">
+    {%- endif %}
     {%- endif %}
     <meta property="og:type" content="profile">
-    <meta property="og:title" content="{{ site.title }}">
+    <meta property="og:title" content="{{ name }}">
     <meta property="og:description" content="{{ site.description }}">
     <meta name="twitter:card" content="summary">
     <meta name="color-scheme" content="light dark">
@@ -23,7 +54,9 @@
 
     <link rel="icon" media="(prefers-color-scheme: light)" href="{{ site.favicon }}" type="image/png">
     <link rel="icon" media="(prefers-color-scheme: dark)" href="{{ site.favicon_dark | default: site.favicon }}" type="image/png">
-    <link rel="apple-touch-icon" href="{{ site.avatar }}">
+    {%- if avatar != '' %}
+    <link rel="apple-touch-icon" href="{{ avatar }}">
+    {%- endif %}
 
     <script>
       // Runs before first paint so the page never flashes the wrong theme.
@@ -45,18 +78,25 @@
     <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css?v={{ site.time | date: '%s' }}">
 
+    {%- assign same = '' | split: '' -%}
+    {%- assign link_keys = "google_scholar,github,linkedin,twitter,orcid" | split: "," -%}
+    {%- for key in link_keys -%}
+      {%- if profile.links[key] -%}{%- assign same = same | push: profile.links[key] -%}{%- endif -%}
+    {%- endfor %}
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
-        "name": {{ site.title | jsonify }},
-        "jobTitle": {{ site.position | jsonify }},
-        "affiliation": { "@type": "Organization", "name": {{ site.affiliation | jsonify }} }
-        {%- if site.canonical %},
-        "url": {{ site.canonical | jsonify }},
-        "image": {{ site.canonical | append: site.avatar | replace: '/./', '/' | jsonify }}
-        {%- endif %},
-        "sameAs": [{% assign same = '' | split: '' %}{% if site.google_scholar %}{% assign same = same | push: site.google_scholar %}{% endif %}{% if site.github_link %}{% assign same = same | push: site.github_link %}{% endif %}{% if site.linkedin %}{% assign same = same | push: site.linkedin %}{% endif %}{% if site.twitter %}{% assign same = same | push: site.twitter %}{% endif %}{% if site.orcid %}{% assign same = same | push: site.orcid %}{% endif %}{% for s in same %}{{ s | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+        "name": {{ name | jsonify }},
+        "jobTitle": {{ profile.position | jsonify }},
+        "affiliation": { "@type": "Organization", "name": {{ profile.affiliation | jsonify }} },
+        {%- if site_root != '' %}
+        "url": {{ site_root | jsonify }},
+        {%- if avatar != '' %}
+        "image": {{ site_root | append: avatar | jsonify }},
+        {%- endif %}
+        {%- endif %}
+        "sameAs": {{ same | jsonify }}
       }
     </script>
   </head>
@@ -66,29 +106,19 @@
     {% include icons.html %}
     <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
 
-    {%- comment -%}
-      index.md stays plain Markdown. Every <h2> section of the rendered page is cut out here and wrapped in a
-      <section>, which gives it a nav entry, an icon and its component styling without extra markup in index.md.
-      Date labels written as **[Oct 2026]** become <strong class="date"> for the timeline and award cards.
-    {%- endcomment -%}
-    {%- assign date_parts = content | split: '<strong>[' -%}
-    {%- capture page_html -%}{{ date_parts[0] }}{%- for part in date_parts offset: 1 -%}<strong class="date">{{ part | replace_first: ']</strong>', '</strong>' }}{%- endfor -%}{%- endcapture -%}
-    {%- assign chunks = page_html | split: '<h2' %}
-
     <header class="nav">
       <div class="nav-inner">
         <a class="brand" href="#top" aria-label="Back to top">
           <img class="brand-logo" src="{{ site.favicon }}" alt="" width="26" height="26">
-          <span class="brand-name">{{ site.title }}</span>
+          <span class="brand-name">{{ name }}</span>
         </a>
         <nav class="nav-links" aria-label="Sections">
           <span class="nav-indicator" aria-hidden="true"></span>
-          {%- for chunk in chunks offset: 1 -%}
-            {%- assign head = chunk | split: '</h2>' | first -%}
-            {%- assign sid = head | split: 'id="' | last | split: '"' | first -%}
-            {%- assign head_parts = head | split: '>' -%}
-            {%- assign stitle = head | remove_first: head_parts[0] | remove_first: '>' | strip_html | strip %}
-          <a href="#{{ sid }}" title="{{ stitle }}">{{ stitle | split: ' ' | first }}</a>
+          {%- for s in visible -%}
+            {%- assign label = s.nav | default: '' | strip -%}
+            {%- if label == '' -%}{%- assign label = s.title | split: ' ' | first -%}{%- endif -%}
+            {%- assign sid = s.id | default: s.title | slugify %}
+          <a href="#{{ sid }}" title="{{ s.title | escape }}">{{ label | escape }}</a>
           {%- endfor %}
         </nav>
         <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -102,54 +132,54 @@
     <main id="main">
       <section class="hero" id="top">
         <div class="hero-text">
-          {%- if site.position %}
-          <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>{{ site.position }}</p>
+          {%- if profile.position %}
+          <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>{{ profile.position | escape }}</p>
           {%- endif %}
-          <h1 class="hero-name reveal" style="--d: 80ms">{{ site.title }}</h1>
-          {%- if site.affiliation %}
+          <h1 class="hero-name reveal" style="--d: 80ms">{{ name | escape }}</h1>
+          {%- if profile.affiliation %}
           <p class="hero-affil reveal" style="--d: 160ms">
             {% include icon.html name="building-2" %}
-            {%- if site.affiliation_link %}
-            <a href="{{ site.affiliation_link }}" target="_blank" rel="noopener">{{ site.affiliation }}</a>
+            {%- if profile.affiliation_link %}
+            <a href="{{ profile.affiliation_link }}" target="_blank" rel="noopener">{{ profile.affiliation | escape }}</a>
             {%- else %}
-            <span>{{ site.affiliation }}</span>
+            <span>{{ profile.affiliation | escape }}</span>
             {%- endif %}
           </p>
           {%- endif %}
-          {%- if site.typed_phrases %}
+          {%- if profile.typed_phrases.size > 0 %}
           <p class="hero-typed reveal" style="--d: 240ms">
             <span class="typed-prefix">I work on</span>
-            <span class="typed-wrap"><span class="typed" aria-hidden="true" data-phrases="{{ site.typed_phrases | jsonify | escape }}">{{ site.typed_phrases[0] }}</span><span class="caret" aria-hidden="true"></span></span>
-            <span class="sr-only">{{ site.typed_phrases | join: ', ' }}</span>
+            <span class="typed-wrap"><span class="typed" aria-hidden="true" data-phrases="{{ profile.typed_phrases | jsonify | escape }}">{{ profile.typed_phrases[0] | escape }}</span><span class="caret" aria-hidden="true"></span></span>
+            <span class="sr-only">{{ profile.typed_phrases | join: ', ' | escape }}</span>
           </p>
           {%- endif %}
           <div class="hero-actions reveal" style="--d: 320ms">
-            {%- if site.google_scholar %}
-            <a class="btn btn-primary" href="{{ site.google_scholar }}" target="_blank" rel="noopener">{% include icon.html name="scholar" %}<span>Google Scholar</span></a>
+            {%- if profile.links.google_scholar %}
+            <a class="btn btn-primary" href="{{ profile.links.google_scholar }}" target="_blank" rel="noopener">{% include icon.html name="scholar" %}<span>Google Scholar</span></a>
             {%- endif %}
-            {%- if site.github_link %}
-            <a class="btn" href="{{ site.github_link }}" target="_blank" rel="noopener">{% include icon.html name="github" %}<span>GitHub</span></a>
+            {%- if profile.links.github %}
+            <a class="btn" href="{{ profile.links.github }}" target="_blank" rel="noopener">{% include icon.html name="github" %}<span>GitHub</span></a>
             {%- endif %}
-            {%- if site.linkedin %}
-            <a class="btn" href="{{ site.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" %}<span>LinkedIn</span></a>
+            {%- if profile.links.linkedin %}
+            <a class="btn" href="{{ profile.links.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" %}<span>LinkedIn</span></a>
             {%- endif %}
-            {%- if site.twitter %}
-            <a class="btn" href="{{ site.twitter }}" target="_blank" rel="noopener">{% include icon.html name="x-twitter" %}<span>Twitter</span></a>
+            {%- if profile.links.twitter %}
+            <a class="btn" href="{{ profile.links.twitter }}" target="_blank" rel="noopener">{% include icon.html name="x-twitter" %}<span>Twitter</span></a>
             {%- endif %}
-            {%- if site.orcid %}
-            <a class="btn" href="{{ site.orcid }}" target="_blank" rel="noopener">{% include icon.html name="orcid" %}<span>ORCID</span></a>
+            {%- if profile.links.orcid %}
+            <a class="btn" href="{{ profile.links.orcid }}" target="_blank" rel="noopener">{% include icon.html name="orcid" %}<span>ORCID</span></a>
             {%- endif %}
-            {%- if site.cv_link %}
-            <a class="btn" href="{{ site.cv_link }}" target="_blank" rel="noopener">{% include icon.html name="file-text" %}<span>CV</span></a>
+            {%- if cv != '' %}
+            <a class="btn" href="{{ cv }}" target="_blank" rel="noopener">{% include icon.html name="file-text" %}<span>CV</span></a>
             {%- endif %}
-            {%- if site.email %}
-            <a class="btn" href="#main" data-email="{{ site.email }}">{% include icon.html name="mail" %}<span>Email</span></a>
+            {%- if profile.email %}
+            <a class="btn" href="#main" data-email="{{ profile.email | escape }}">{% include icon.html name="mail" %}<span>Email</span></a>
             {%- endif %}
           </div>
-          {%- if site.email %}
+          {%- if profile.email %}
           <div class="hero-email reveal" style="--d: 400ms">
-            <span class="email-text">{{ site.email }}</span>
-            <button class="copy-btn" type="button" data-email="{{ site.email }}" aria-label="Copy email address" title="Copy email address">
+            <span class="email-text">{{ profile.email | escape }}</span>
+            <button class="copy-btn" type="button" data-email="{{ profile.email | escape }}" aria-label="Copy email address" title="Copy email address">
               {% include icon.html name="copy" class="icon-copy" %}
               {% include icon.html name="check" class="icon-check" %}
             </button>
@@ -157,12 +187,12 @@
           {%- endif %}
         </div>
 
-        {%- if site.avatar %}
+        {%- if avatar != '' %}
         <div class="hero-visual reveal" style="--d: 200ms">
           <div class="avatar-wrap">
             <span class="avatar-glow" aria-hidden="true"></span>
             <span class="avatar-ring" aria-hidden="true"></span>
-            <img class="avatar" src="{{ site.avatar }}" alt="{{ site.title }}" width="400" height="400">
+            <img class="avatar" src="{{ avatar }}" alt="{{ name | escape }}" width="400" height="400">
             {%- comment -%} The three newest venues float around the avatar. {%- endcomment -%}
             {%- for pub in site.data.publications.main limit: 3 -%}
               {%- assign short = pub.conference_short | default: '' -%}
@@ -170,7 +200,7 @@
               {%- assign yr = pub.conference | split: ', ' | last | strip_html | remove: '.' | strip -%}
               {%- assign yrn = yr | plus: 0 -%}
               {%- if venue != '' %}
-            <span class="float-chip chip-{{ forloop.index }}" data-venue="{{ venue | downcase | replace: ' ', '-' }}" aria-hidden="true"><span class="dot"></span>{{ venue }}{% if yrn > 1900 %} {{ yr }}{% endif %}</span>
+            <span class="float-chip chip-{{ forloop.index }}" data-venue="{{ venue | downcase | replace: ' ', '-' }}" aria-hidden="true"><span class="dot"></span>{{ venue | escape }}{% if yrn > 1900 %} {{ yr }}{% endif %}</span>
               {%- endif -%}
             {%- endfor %}
           </div>
@@ -179,42 +209,38 @@
       </section>
 
       <div class="sections">
-        {{ chunks[0] }}
-        {%- for chunk in chunks offset: 1 -%}
-          {%- assign head = chunk | split: '</h2>' | first -%}
-          {%- assign body = chunk | remove_first: head | remove_first: '</h2>' -%}
-          {%- assign sid = head | split: 'id="' | last | split: '"' | first -%}
-          {%- case sid -%}
-            {%- when 'about-me', 'about', 'biography', 'bio' -%}{%- assign icon = 'user' -%}
-            {%- when 'research-interests', 'research', 'interests' -%}{%- assign icon = 'lightbulb' -%}
-            {%- when 'news', 'updates' -%}{%- assign icon = 'megaphone' -%}
-            {%- when 'publications', 'selected-publications', 'papers' -%}{%- assign icon = 'book-open' -%}
-            {%- when 'awards--honors', 'awards', 'honors', 'awards-and-honors' -%}{%- assign icon = 'trophy' -%}
-            {%- when 'services', 'service', 'academic-services' -%}{%- assign icon = 'handshake' -%}
-            {%- when 'education' -%}{%- assign icon = 'graduation-cap' -%}
-            {%- when 'experience', 'internships' -%}{%- assign icon = 'building-2' -%}
-            {%- when 'talks' -%}{%- assign icon = 'presentation' -%}
+        {%- for s in visible -%}
+          {%- assign sid = s.id | default: s.title | slugify -%}
+          {%- case s.type -%}
+            {%- when 'about' -%}{%- assign icon = 'user' -%}
+            {%- when 'interests' -%}{%- assign icon = 'lightbulb' -%}
+            {%- when 'news' -%}{%- assign icon = 'megaphone' -%}
+            {%- when 'publications' -%}{%- assign icon = 'book-open' -%}
+            {%- when 'awards' -%}{%- assign icon = 'trophy' -%}
+            {%- when 'services' -%}{%- assign icon = 'handshake' -%}
             {%- else -%}{%- assign icon = 'sparkles' -%}
           {%- endcase -%}
-          {%- if icon == 'megaphone' -%}
-            {%- assign body = body | replace: '<ul>', '<ul class="timeline">' | replace: '<li>', '<li class="reveal">' -%}
-          {%- elsif icon == 'trophy' -%}
-            {%- capture award_li -%}<li class="card award reveal"><span class="award-icon">{% include icon.html name="award" %}</span>{%- endcapture -%}
-            {%- assign body = body | replace: '<ul>', '<ul class="awards">' | replace: '<li>', award_li -%}
-          {%- elsif icon == 'lightbulb' -%}
-            {%- assign body = body | replace: '<ul>', '<ul class="interests">' | replace: '<li>', '<li class="card interest reveal">' -%}
-          {%- endif %}
-        <section class="block" data-section="{{ sid }}">
+          {%- if s.icon -%}{%- assign icon = s.icon -%}{%- endif %}
+        <section class="block" data-section="{{ s.type }}">
           <div class="block-head reveal">
             <span class="block-icon">{% include icon.html name=icon %}</span>
-            <h2{{ head }}</h2>
+            <h2 id="{{ sid }}">{{ s.title | escape }}</h2>
             <span class="block-rule" aria-hidden="true"></span>
           </div>
-          <div class="block-body{% unless body contains 'reveal' %} reveal{% endunless %}">
-            {{ body }}
+          <div class="block-body{% if s.type == 'about' or s.type == 'custom' %} reveal{% endif %}">
+            {%- case s.type -%}
+              {%- when 'about' -%}{% include sections/about.html %}
+              {%- when 'interests' -%}{% include sections/interests.html %}
+              {%- when 'news' -%}{% include sections/news.html %}
+              {%- when 'publications' -%}{% include sections/publications.html %}
+              {%- when 'awards' -%}{% include sections/awards.html %}
+              {%- when 'services' -%}{% include sections/services.html %}
+              {%- when 'custom' -%}{% include sections/custom.html section=s %}
+            {%- endcase %}
           </div>
         </section>
         {%- endfor %}
+        {{ content }}
       </div>
     </main>
 
@@ -222,7 +248,7 @@
       <div class="visitor-map">
         <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=080808&w=a&t=n&d=ZKvBN2lI4eV27uKnmlKjQJpiy5NB0StGD_yg9MMvgok&co=ffffff&cmo=3acc3a&cmn=ff5353&ct=808080"></script>
       </div>
-      <p class="footer-note">&copy; {{ site.time | date: '%Y' }} {{ site.title }} &middot; Last updated {{ site.time | date: '%b %-d, %Y' }}</p>
+      <p class="footer-note">&copy; {{ site.time | date: '%Y' }} {{ name | escape }} &middot; Last updated {{ site.time | date: '%b %-d, %Y' }}</p>
     </footer>
 
     <button class="to-top" type="button" aria-label="Back to top">{% include icon.html name="arrow-up" %}</button>

@@ -386,7 +386,7 @@ button { font: inherit; }
 .block-rule { flex: 1; height: 1px; margin-left: 6px; background: linear-gradient(90deg, var(--border-strong), transparent); }
 
 .block-body > p { max-width: 74ch; margin: 0 0 16px; }
-[data-section="about-me"] .block-body > p { font-size: 17.5px; line-height: 1.85; }
+[data-section="about"] .block-body > p { font-size: 17.5px; line-height: 1.85; }
 .block-body p a, .block-body li a:not(.pill) {
   font-weight: 500;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
@@ -687,7 +687,7 @@ button { font: inherit; }
   .timeline > li::before { left: 0; top: 6px; }
   .timeline > li > strong.date { position: static; display: block; width: auto; margin-bottom: 2px; text-align: left; }
   .more-btn { margin-left: 30px; }
-  [data-section="about-me"] .block-body > p { font-size: 16.5px; }
+  [data-section="about"] .block-body > p { font-size: 16.5px; }
 }
 
 @media (max-width: 560px) {

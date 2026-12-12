@@ -1,0 +1,9 @@
+<div class="service-groups">
+  {%- for group in site.data.services %}
+  {%- assign ic = group.icon | default: 'users' %}
+  <div class="service card reveal">
+    <h3 class="service-title">{% include icon.html name=ic %}{{ group.role | escape }}</h3>
+    <div class="chips">{% for v in group.venues %}<span class="chip">{{ v | escape }}</span>{% endfor %}</div>
+  </div>
+  {%- endfor %}
+</div>

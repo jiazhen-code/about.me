@@ -1,0 +1,300 @@
+# Admin panel for the homepage, powered by Sveltia CMS (https://sveltiacms.app/docs).
+#
+# Open https://jiazhen-code.github.io/about.me/admin/ and sign in with a GitHub fine-grained
+# personal access token (repository: about.me, permission: Contents read & write).
+# Every save is a commit to `main`; GitHub Pages republishes the site about a minute later.
+
+app_title: Homepage Admin
+logo:
+  src: /about.me/assets/img/favicon.png
+site_url: https://jiazhen-code.github.io/about.me/
+
+backend:
+  name: github
+  repo: jiazhen-code/about.me
+  branch: main
+  # OAuth sign-in would need a separate auth server, so only token sign-in is offered.
+  auth_methods: [token]
+
+# Uploads go to assets/img. The CMS stores them as /assets/img/...; the templates drop the leading
+# slash because the site is served from /about.me/.
+media_folder: assets/img
+public_folder: /assets/img
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      # Keeps teaser figures small: converted to WebP and scaled down to at most 2000 px wide.
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+
+# The data files are not pages, so the live preview pane has nothing useful to show.
+editor:
+  preview: false
+
+output:
+  omit_empty_optional_fields: true
+
+singletons:
+  - name: profile
+    label: Profile & About
+    icon: person
+    file: _data/profile.yml
+    fields:
+      - { name: name, label: Name, widget: string, hint: Shown in large type at the top of the page. }
+      - name: author_name
+        label: Name in author lists
+        widget: string
+        hint: Written exactly as in your papers, e.g. `Jiazhen Liu`. It is highlighted automatically in every author list.
+      - { name: position, label: Position, widget: string }
+      - { name: affiliation, label: Affiliation, widget: string }
+      - { name: affiliation_link, label: Affiliation link, widget: string, type: url, required: false }
+      - name: email
+        label: Email
+        widget: string
+        hint: Write it as `name (at) domain` to keep spam bots away. The Email button and the copy button still produce a working address.
+      - { name: avatar, label: Photo, widget: image, hint: A square image works best. }
+      - name: typed_phrases
+        label: Research directions (typing effect)
+        label_singular: Phrase
+        widget: list
+        required: false
+        hint: Cycled after "I work on" under your name. Leave empty to hide that line.
+        field: { name: phrase, label: Phrase, widget: string }
+      - name: links
+        label: Links
+        widget: object
+        collapsed: true
+        hint: Each filled link becomes a button under your name.
+        fields:
+          - { name: google_scholar, label: Google Scholar, widget: string, type: url, required: false }
+          - { name: github, label: GitHub, widget: string, type: url, required: false }
+          - { name: linkedin, label: LinkedIn, widget: string, type: url, required: false }
+          - { name: twitter, label: Twitter / X, widget: string, type: url, required: false }
+          - { name: orcid, label: ORCID, widget: string, type: url, required: false }
+          - name: cv
+            label: CV (PDF)
+            widget: file
+            required: false
+            # Leading slash = from the repo root; without it the path would be relative to _data/.
+            media_folder: /assets/files
+            public_folder: /assets/files
+            hint: Leave empty to hide the CV button. A file uploaded here is public to anyone.
+      - name: about
+        label: About me
+        widget: markdown
+        buttons: [bold, italic, link, bulleted-list, numbered-list]
+        editor_components: []
+        modes: [rich_text, raw]
+      - name: interests
+        label: Research interests
+        label_singular: Research area
+        widget: list
+        summary: "{{fields.area}}"
+        fields:
+          - { name: area, label: Area, widget: string }
+          - name: icon
+            label: Icon
+            widget: select
+            default: sparkles
+            # Icons available on the site (see _includes/icons.html); reused below.
+            options: &icon_options
+              - { label: Sparkles, value: sparkles }
+              - { label: Person, value: user }
+              - { label: Light bulb, value: lightbulb }
+              - { label: Megaphone, value: megaphone }
+              - { label: Newspaper, value: newspaper }
+              - { label: Book, value: book-open }
+              - { label: Trophy, value: trophy }
+              - { label: Award, value: award }
+              - { label: Handshake, value: handshake }
+              - { label: People, value: users }
+              - { label: Graduation cap, value: graduation-cap }
+              - { label: Building, value: building-2 }
+              - { label: Presentation, value: presentation }
+              - { label: Eye, value: eye }
+              - { label: Layers, value: layers }
+              - { label: Brain, value: brain }
+              - { label: Magic wand, value: wand-sparkles }
+              - { label: Globe, value: globe }
+              - { label: Video, value: video }
+              - { label: Code, value: code-xml }
+              - { label: Document, value: file-text }
+              - { label: Star, value: star }
+              - { label: Map pin, value: map-pin }
+              - { label: Clock, value: clock }
+          - name: topics
+            label: Topics
+            label_singular: Topic
+            widget: list
+            field: { name: topic, label: Topic, widget: string }
+
+  - name: news
+    label: News
+    icon: campaign
+    file: _data/news.yml
+    fields:
+      - name: items
+        label: News
+        label_singular: News item
+        widget: list
+        root: true
+        add_to_top: true
+        summary: "{{fields.date}} · {{fields.text}}"
+        hint: Newest first. New items are added at the top; drag to reorder. The first 6 show by default.
+        fields:
+          - { name: date, label: Date, widget: string, hint: "Shown exactly as written, e.g. `Oct 2026`." }
+          - name: text
+            label: Text
+            widget: markdown
+            minimal: true
+            multiline: false
+            buttons: [bold, italic, link]
+            editor_components: []
+            modes: [rich_text, raw]
+
+  - name: publications
+    label: Publications
+    icon: menu_book
+    file: _data/publications.yml
+    fields:
+      - name: main
+        label: Publications
+        label_singular: Paper
+        widget: list
+        add_to_top: true
+        collapsed: true
+        summary: "{{fields.conference_short}} · {{fields.title}}"
+        thumbnail: image
+        hint: Newest first. The first three venues also float around your photo.
+        fields:
+          - { name: title, label: Title, widget: string }
+          - name: authors
+            label: Authors
+            widget: string
+            hint: Plain text, comma-separated. Your name is highlighted automatically.
+          - name: conference_short
+            label: Venue badge
+            widget: string
+            hint: Short name shown on the figure, e.g. `CVPR`. Add `Highlight`, `Oral` or `Spotlight` for the gold tag, e.g. `CVPR Highlight`.
+          - name: conference
+            label: Venue line
+            widget: string
+            hint: e.g. `European Conference on Computer Vision (ECCV), 2022.` The badge name in parentheses is set in bold.
+          - name: image
+            label: Teaser figure
+            widget: image
+            required: false
+            hint: Uploads are converted to WebP and scaled down to 2000 px wide.
+          - { name: pdf, label: Paper link, widget: string, type: url, required: false }
+          - { name: code, label: Code link, widget: string, type: url, required: false, hint: A GitHub repository link also shows its star count. }
+          - { name: page, label: Project page, widget: string, type: url, required: false }
+          - { name: video, label: Video, widget: string, type: url, required: false }
+          - { name: slides, label: Slides, widget: string, type: url, required: false }
+          - { name: bibtex, label: BibTeX link, widget: string, type: url, required: false }
+          - name: notes
+            label: Status
+            widget: string
+            required: false
+            hint: e.g. `Published` or `Under Review`. Words like Highlight, Oral or Best make it gold.
+          - { name: others, label: Extra HTML, widget: text, required: false, hint: Raw HTML placed after the buttons. Rarely needed. }
+
+  - name: awards
+    label: Awards & Honors
+    icon: emoji_events
+    file: _data/awards.yml
+    fields:
+      - name: items
+        label: Awards & Honors
+        label_singular: Award
+        widget: list
+        root: true
+        add_to_top: true
+        summary: "{{fields.date}} · {{fields.title}}"
+        fields:
+          - { name: date, label: Date, widget: string, hint: "Shown exactly as written, e.g. `Sept. 2024` or `2018 - 2020`." }
+          - name: title
+            label: Award
+            widget: markdown
+            minimal: true
+            multiline: false
+            buttons: [bold, italic, link]
+            editor_components: []
+            modes: [rich_text, raw]
+
+  - name: services
+    label: Services
+    icon: handshake
+    file: _data/services.yml
+    fields:
+      - name: items
+        label: Services
+        label_singular: Group
+        widget: list
+        root: true
+        summary: "{{fields.role}}"
+        fields:
+          - { name: role, label: Role, widget: string, hint: "e.g. `Conference Reviewer`" }
+          - { name: icon, label: Icon, widget: select, options: *icon_options, default: users }
+          - name: venues
+            label: Venues
+            label_singular: Venue
+            widget: list
+            field: { name: venue, label: Venue, widget: string }
+
+  - divider: true
+
+  - name: sections
+    label: Page Sections
+    icon: view_agenda
+    file: _data/sections.yml
+    fields:
+      - name: items
+        label: Sections
+        label_singular: Section
+        widget: list
+        root: true
+        summary: "{{fields.title}}"
+        hint: Order of the sections on the page; drag to reorder. A section with no content is skipped automatically.
+        types:
+          - name: about
+            label: About me
+            summary: "{{fields.title}}"
+            # Shared by every built-in section type below.
+            fields: &section_fields
+              - { name: title, label: Heading, widget: string }
+              - name: nav
+                label: Menu label
+                widget: string
+                required: false
+                hint: Short name in the top menu. Default is the first word of the heading.
+              - name: icon
+                label: Icon
+                widget: select
+                required: false
+                options: *icon_options
+                hint: Leave empty for the default icon of this section type.
+              - { name: hidden, label: Hide this section, widget: boolean, required: false, default: false }
+          - { name: interests, label: Research interests, summary: "{{fields.title}}", fields: *section_fields }
+          - { name: news, label: News, summary: "{{fields.title}}", fields: *section_fields }
+          - { name: publications, label: Publications, summary: "{{fields.title}}", fields: *section_fields }
+          - { name: awards, label: Awards & Honors, summary: "{{fields.title}}", fields: *section_fields }
+          - { name: services, label: Services, summary: "{{fields.title}}", fields: *section_fields }
+          - name: custom
+            label: Custom section
+            description: Your own heading and text, e.g. Teaching, Talks or Experience.
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Heading, widget: string }
+              - { name: nav, label: Menu label, widget: string, required: false, hint: Short name in the top menu. Default is the first word of the heading. }
+              - { name: icon, label: Icon, widget: select, required: false, options: *icon_options }
+              - { name: hidden, label: Hide this section, widget: boolean, required: false, default: false }
+              - name: body
+                label: Text
+                widget: markdown
+                buttons: [bold, italic, link, heading-three, bulleted-list, numbered-list, quote]
+                editor_components: []
+                modes: [rich_text, raw]

@@ -1,63 +1,55 @@
 main:
-  - title: "Robust Reasoning Segmentation for Open-World MLLMs without Catastrophic Forgetting"
-    authors: <strong>Jiazhen Liu</strong>, Long Chen
-    conference_short: IJCV
-    conference: International Journal of Computer Vision <strong>(IJCV)</strong>, 2026.
-    pdf: https://arxiv.org/abs/2510.16785
-    code: https://github.com/HKUST-LongGroup/LENS
-    bibtex: https://github.com/HKUST-LongGroup/LENS
-    image: ./assets/img/LENS.png
-    notes: Published
-
-
-  - title: "Better, Stronger, Faster: Tackling the Trilemma in MLLM-based Segmentation with Simultaneous Textual Mask Prediction"
-    authors: <strong>Jiazhen Liu</strong>, Mingkuan Feng, Long Chen
-    conference_short: CVPR
-    conference: The IEEE / CVF Computer Vision and Pattern Recognition Conference  <strong>(CVPR)</strong>, 2026.
-    pdf: https://arxiv.org/abs/2512.00395
-    code: https://github.com/HKUST-LongGroup/STAMP
-    bibtex: https://github.com/HKUST-LongGroup/STAMP
-    image: ./assets/img/STAMP.png
-    notes: Published
-
-  - title: "Empowering Small VLMs to Think with Dynamic Memorization and Exploration"
-    authors: <strong>Jiazhen Liu</strong>, Yuchuan Deng, Long Chen
-    conference_short: ICLR
-    conference: International Conference on Learning Representations <strong>(ICLR)</strong>, 2026.
-    pdf: https://arxiv.org/abs/2506.23061
-    code: https://github.com/HKUST-LongGroup/DyME
-    bibtex: https://github.com/HKUST-LongGroup/DyME
-    image: ./assets/img/dyme.jpg
-    notes: Published
-
-  - title: "PhD: A ChatGPT-Prompted Visual hallucination Evaluation Dataset"
-    authors: <strong>Jiazhen Liu</strong>, Yuhan Fu, Ruobing Xie, Runquan Xie, Xingwu Sun, Fengzong Lian, Zhanhui Kang, Xirong Li
-    conference_short: CVPR Highlight
-    conference: The IEEE / CVF Computer Vision and Pattern Recognition Conference  <strong>(CVPR)</strong>, 2025.
-    pdf: https://arxiv.org/abs/2403.11116
-    code: https://github.com/jiazhen-code/PhD
-    bibtex: https://arxiv.org/abs/2403.11116
-    image: ./assets/img/hallu.jpg
-    notes: Published (Highlight)
-
-  - title: Geometrized Transformer for Self-Supervised Homography Estimation
-    authors: <strong>Jiazhen Liu</strong>, Xirong Li
-    conference_short: ICCV
-    conference: Proceedings of the IEEE/CVF International Conference on Computer Vision <strong>(ICCV)</strong>, 2023.
-    pdf: https://openaccess.thecvf.com/content/ICCV2023/html/Liu_Geometrized_Transformer_for_Self-Supervised_Homography_Estimation_ICCV_2023_paper.html
-    code: https://github.com/ruc-aimc-lab/GeoFormer
-    bibtex: https://dblp.uni-trier.de/rec/conf/iccv/Liu023.html?view=bibtex
-    image: ./assets/img/geoformer.jpg
-    notes: Published
-
-
-
-  - title: Semi-supervised Keypoint Detector and Descriptor for Retinal Image Matching
-    authors: <strong>Jiazhen Liu</strong>, Xirong Li, Qijie Wei, Jie Xu, Dayong Ding
-    conference_short: ECCV
-    conference: European Conference on Computer Vision <strong>(ECCV)</strong>, 2022.
-    pdf: https://arxiv.org/pdf/2207.07932
-    code: https://github.com/ruc-aimc-lab/SuperRetina
-    bibtex: https://dblp.uni-trier.de/rec/conf/eccv/LiuLWXD22.html?view=bibtex
-    image: ./assets/img/superretina.png
-    notes: Published
+- title: Robust Reasoning Segmentation for Open-World MLLMs without Catastrophic Forgetting
+  authors: Jiazhen Liu, Long Chen
+  conference_short: IJCV
+  conference: International Journal of Computer Vision (IJCV), 2026.
+  pdf: https://arxiv.org/abs/2510.16785
+  code: https://github.com/HKUST-LongGroup/LENS
+  bibtex: https://github.com/HKUST-LongGroup/LENS
+  image: "/assets/img/LENS.png"
+  notes: Published
+- title: 'Better, Stronger, Faster: Tackling the Trilemma in MLLM-based Segmentation with Simultaneous Textual Mask Prediction'
+  authors: Jiazhen Liu, Mingkuan Feng, Long Chen
+  conference_short: CVPR
+  conference: The IEEE / CVF Computer Vision and Pattern Recognition Conference (CVPR), 2026.
+  pdf: https://arxiv.org/abs/2512.00395
+  code: https://github.com/HKUST-LongGroup/STAMP
+  bibtex: https://github.com/HKUST-LongGroup/STAMP
+  image: "/assets/img/STAMP.png"
+  notes: Published
+- title: Empowering Small VLMs to Think with Dynamic Memorization and Exploration
+  authors: Jiazhen Liu, Yuchuan Deng, Long Chen
+  conference_short: ICLR
+  conference: International Conference on Learning Representations (ICLR), 2026.
+  pdf: https://arxiv.org/abs/2506.23061
+  code: https://github.com/HKUST-LongGroup/DyME
+  bibtex: https://github.com/HKUST-LongGroup/DyME
+  image: "/assets/img/dyme.jpg"
+  notes: Published
+- title: 'PhD: A ChatGPT-Prompted Visual hallucination Evaluation Dataset'
+  authors: Jiazhen Liu, Yuhan Fu, Ruobing Xie, Runquan Xie, Xingwu Sun, Fengzong Lian, Zhanhui Kang, Xirong Li
+  conference_short: CVPR Highlight
+  conference: The IEEE / CVF Computer Vision and Pattern Recognition Conference (CVPR), 2025.
+  pdf: https://arxiv.org/abs/2403.11116
+  code: https://github.com/jiazhen-code/PhD
+  bibtex: https://arxiv.org/abs/2403.11116
+  image: "/assets/img/hallu.jpg"
+  notes: Published (Highlight)
+- title: Geometrized Transformer for Self-Supervised Homography Estimation
+  authors: Jiazhen Liu, Xirong Li
+  conference_short: ICCV
+  conference: Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2023.
+  pdf: https://openaccess.thecvf.com/content/ICCV2023/html/Liu_Geometrized_Transformer_for_Self-Supervised_Homography_Estimation_ICCV_2023_paper.html
+  code: https://github.com/ruc-aimc-lab/GeoFormer
+  bibtex: https://dblp.uni-trier.de/rec/conf/iccv/Liu023.html?view=bibtex
+  image: "/assets/img/geoformer.jpg"
+  notes: Published
+- title: Semi-supervised Keypoint Detector and Descriptor for Retinal Image Matching
+  authors: Jiazhen Liu, Xirong Li, Qijie Wei, Jie Xu, Dayong Ding
+  conference_short: ECCV
+  conference: European Conference on Computer Vision (ECCV), 2022.
+  pdf: https://arxiv.org/pdf/2207.07932
+  code: https://github.com/ruc-aimc-lab/SuperRetina
+  bibtex: https://dblp.uni-trier.de/rec/conf/eccv/LiuLWXD22.html?view=bibtex
+  image: "/assets/img/superretina.png"
+  notes: Published

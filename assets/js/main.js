@@ -98,41 +98,6 @@
 
   toTop?.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 
-  /* ---------- Research interests: icon + chips ---------- */
-  const interestIcon = (label) => {
-    const l = label.toLowerCase();
-    if (/multimodal|mllm|vlm|vision[- ]language|language/.test(l)) return 'layers';
-    if (/vision|image|visual|matching|3d|video/.test(l)) return 'eye';
-    if (/reason|think|cogni/.test(l)) return 'brain';
-    if (/generat|diffusion|synthes/.test(l)) return 'wand-sparkles';
-    return 'sparkles';
-  };
-  $$('.interests > li').forEach((li) => {
-    const label = li.querySelector('strong');
-    if (!label || li.querySelector('a')) return;
-    label.textContent = label.textContent.replace(/[:：]\s*$/, '');
-    const rest = [];
-    for (let n = label.nextSibling; n; n = n.nextSibling) rest.push(n);
-    const text = rest.map((n) => n.textContent).join('').trim();
-    // Split on commas, but not inside parentheses such as "(MLLM, VLM)".
-    const items = text.split(/[,，;；]\s*(?![^()]*\))/).map((s) => s.trim()).filter(Boolean);
-    if (!items.length) return;
-    rest.forEach((n) => n.remove());
-    const chips = document.createElement('div');
-    chips.className = 'chips';
-    items.forEach((t) => {
-      const c = document.createElement('span');
-      c.className = 'chip';
-      c.textContent = t;
-      chips.appendChild(c);
-    });
-    const badge = document.createElement('span');
-    badge.className = 'interest-icon';
-    badge.innerHTML = icon(interestIcon(label.textContent));
-    li.prepend(badge);
-    li.appendChild(chips);
-  });
-
   /* ---------- News: collapse long timelines ---------- */
   const VISIBLE = 6;
   $$('.timeline').forEach((ul) => {

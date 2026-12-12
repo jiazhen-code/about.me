@@ -1,0 +1,5 @@
+<ul class="awards">
+  {%- for item in site.data.awards %}
+  <li class="card award reveal"><span class="award-icon">{% include icon.html name="award" %}</span><strong class="date">{{ item.date | escape }}</strong> {{ item.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+  {%- endfor %}
+</ul>

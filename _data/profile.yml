@@ -1,0 +1,27 @@
+name: LIU, Jiazhen
+author_name: Jiazhen Liu
+position: Ph.D. in Computer Science
+affiliation: CSE, HKUST
+affiliation_link: https://cse.hkust.edu.hk/
+email: jliugj (at) connect.ust.hk
+avatar: "/assets/img/avatar.png"
+typed_phrases:
+- Multimodal Large Language Models
+- Referring Segmentation
+- Multimodal Reasoning
+- Image Matching
+links:
+  google_scholar: https://scholar.google.com/citations?user=yNTmAnsAAAAJ&hl=en
+  github: https://github.com/jiazhen-code
+about: I am currently pursuing a Ph.D. at the [LONG Group](https://long-group.cse.ust.hk/), Hong Kong University of Science and Technology (HKUST), advised by Prof. [Long Chen](https://zjuchenlong.github.io/). My research focuses on computer vision. Prior to that, I received my Master’s degree from Renmin University of China (RUC), where Prof. [Xirong Li](https://ruc-aimc-lab.github.io/aboutme/) advised me. I obtained my Bachelor’s degree in computer science from Shandong University (Weihai), the start of my academic.
+interests:
+- area: Computer Vision
+  icon: eye
+  topics:
+  - Image Matching
+- area: Multimodal
+  icon: layers
+  topics:
+  - Multimodal Large Language Model (MLLM)
+  - Referring Segmentation
+  - Reasoning

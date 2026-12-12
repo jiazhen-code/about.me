@@ -1,0 +1,5 @@
+<ul class="timeline">
+  {%- for item in site.data.news %}
+  <li class="reveal"><strong class="date">{{ item.date | escape }}</strong> {{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+  {%- endfor %}
+</ul>

@@ -1,17 +1,9 @@
-# Basic Information
-title: LIU, Jiazhen
-position: Ph.D. in Computer Science
-affiliation: CSE, HKUST
-affiliation_link: https://cse.hkust.edu.hk/
-email: jliugj (at) connect.ust.hk
+# Site settings.
+# The page content (name, bio, news, publications, awards, ...) lives in _data/ and is edited
+# in the admin at https://jiazhen-code.github.io/about.me/admin/ or directly in those files.
 
-# Phrases cycled by the typing effect under your name ("I work on ...").
-# Delete the whole block to hide that line.
-typed_phrases:
-  - Multimodal Large Language Models
-  - Referring Segmentation
-  - Multimodal Reasoning
-  - Image Matching
+# Fallback name for the browser tab; the page uses `name` from _data/profile.yml.
+title: LIU, Jiazhen
 
 # Search Engine Optimization (SEO)
 # The following information is used to improve the website traffic from search engines, e.g., Google.
@@ -19,18 +11,7 @@ keywords: ai multimodal learning image matching
 description: Liu Jiazhen's academic experience
 canonical: https://jiazhen-code.github.io/about.me/
 
-# Links
-# Each one becomes a button under your name. Delete or comment out a line to hide it.
-google_scholar: https://scholar.google.com/citations?user=yNTmAnsAAAAJ&hl=en
-github_link: https://github.com/jiazhen-code
-# cv_link: assets/files/curriculum_vitae.pdf
-# linkedin: https://www.linkedin.com/in/your-id
-# twitter: https://x.com/your-id
-# orcid: https://orcid.org/0000-0000-0000-0000
-
-# Images (e.g., your profile picture and your website's favicon)
 # The favicon also appears as the logo in the top-left of the navigation bar.
-avatar: ./assets/img/avatar.png
 favicon: ./assets/img/favicon.png
 favicon_dark: ./assets/img/favicon-dark.png
 

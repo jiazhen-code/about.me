@@ -1,0 +1,14 @@
+- type: about
+  title: About Me
+- type: interests
+  title: Research Interests
+  nav: Research
+- type: news
+  title: News
+- type: publications
+  title: Publications
+- type: awards
+  title: Awards & Honors
+  nav: Awards
+- type: services
+  title: Services

@@ -1,0 +1,18 @@
+- role: Conference Reviewer
+  icon: users
+  venues:
+  - CVPR
+  - ECCV
+  - ICCV
+  - NeurIPS
+  - ICLR
+  - ACM MM
+  - ACL
+  - WACV
+  - BMVC
+- role: Journal Reviewer
+  icon: book-open
+  venues:
+  - IEEE TMI
+  - IEEE TIP
+  - IEEE TPAMI
