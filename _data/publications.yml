@@ -5,16 +5,27 @@ main:
   conference: International Journal of Computer Vision (IJCV), 2026.
   pdf: https://arxiv.org/abs/2510.16785
   code: https://github.com/HKUST-LongGroup/LENS
-  bibtex: https://github.com/HKUST-LongGroup/LENS
+  page: https://jiazhen-code.github.io/about.me/papers/lens/
+  bibtex: https://jiazhen-code.github.io/about.me/papers/lens/cite.bib
   image: "/assets/img/LENS.png"
   notes: Published
+- title: 'Better, Stronger, Faster, and Broader: Structured All-Mask Prediction for MLLM-Based Segmentation'
+  authors: Jiazhen Liu, Mingkuan Feng, Long Chen
+  conference_short: arXiv
+  conference: arXiv preprint arXiv:2608.02791, 2026.
+  pdf: https://arxiv.org/abs/2608.02791
+  code: https://github.com/HKUST-LongGroup/STAMPlus
+  page: https://jiazhen-code.github.io/about.me/papers/stamplus/
+  bibtex: https://jiazhen-code.github.io/about.me/papers/stamplus/cite.bib
+  notes: Preprint
 - title: 'Better, Stronger, Faster: Tackling the Trilemma in MLLM-based Segmentation with Simultaneous Textual Mask Prediction'
   authors: Jiazhen Liu, Mingkuan Feng, Long Chen
   conference_short: CVPR
   conference: The IEEE / CVF Computer Vision and Pattern Recognition Conference (CVPR), 2026.
   pdf: https://arxiv.org/abs/2512.00395
   code: https://github.com/HKUST-LongGroup/STAMP
-  bibtex: https://github.com/HKUST-LongGroup/STAMP
+  page: https://jiazhen-code.github.io/about.me/papers/stamp/
+  bibtex: https://jiazhen-code.github.io/about.me/papers/stamp/cite.bib
   image: "/assets/img/STAMP.png"
   notes: Published
 - title: Empowering Small VLMs to Think with Dynamic Memorization and Exploration
@@ -23,16 +34,18 @@ main:
   conference: International Conference on Learning Representations (ICLR), 2026.
   pdf: https://arxiv.org/abs/2506.23061
   code: https://github.com/HKUST-LongGroup/DyME
-  bibtex: https://github.com/HKUST-LongGroup/DyME
+  page: https://jiazhen-code.github.io/about.me/papers/dyme/
+  bibtex: https://jiazhen-code.github.io/about.me/papers/dyme/cite.bib
   image: "/assets/img/dyme.jpg"
   notes: Published
-- title: 'PhD: A ChatGPT-Prompted Visual hallucination Evaluation Dataset'
+- title: 'PhD: A ChatGPT-Prompted Visual Hallucination Evaluation Dataset'
   authors: Jiazhen Liu, Yuhan Fu, Ruobing Xie, Runquan Xie, Xingwu Sun, Fengzong Lian, Zhanhui Kang, Xirong Li
   conference_short: CVPR Highlight
   conference: The IEEE / CVF Computer Vision and Pattern Recognition Conference (CVPR), 2025.
   pdf: https://arxiv.org/abs/2403.11116
   code: https://github.com/jiazhen-code/PhD
-  bibtex: https://arxiv.org/abs/2403.11116
+  page: https://jiazhen-code.github.io/about.me/papers/phd/
+  bibtex: https://jiazhen-code.github.io/about.me/papers/phd/cite.bib
   image: "/assets/img/hallu.jpg"
   notes: Published (Highlight)
 - title: Geometrized Transformer for Self-Supervised Homography Estimation
@@ -41,7 +54,8 @@ main:
   conference: Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2023.
   pdf: https://openaccess.thecvf.com/content/ICCV2023/html/Liu_Geometrized_Transformer_for_Self-Supervised_Homography_Estimation_ICCV_2023_paper.html
   code: https://github.com/ruc-aimc-lab/GeoFormer
-  bibtex: https://dblp.uni-trier.de/rec/conf/iccv/Liu023.html?view=bibtex
+  page: https://jiazhen-code.github.io/about.me/papers/geoformer/
+  bibtex: https://jiazhen-code.github.io/about.me/papers/geoformer/cite.bib
   image: "/assets/img/geoformer.jpg"
   notes: Published
 - title: Semi-supervised Keypoint Detector and Descriptor for Retinal Image Matching
@@ -50,6 +64,7 @@ main:
   conference: European Conference on Computer Vision (ECCV), 2022.
   pdf: https://arxiv.org/pdf/2207.07932
   code: https://github.com/ruc-aimc-lab/SuperRetina
-  bibtex: https://dblp.uni-trier.de/rec/conf/eccv/LiuLWXD22.html?view=bibtex
+  page: https://jiazhen-code.github.io/about.me/papers/superretina/
+  bibtex: https://jiazhen-code.github.io/about.me/papers/superretina/cite.bib
   image: "/assets/img/superretina.png"
   notes: Published
