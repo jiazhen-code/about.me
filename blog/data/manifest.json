@@ -1,0 +1,79 @@
+[
+  {
+    "title": "When text contradicts an image, what happens to counting?",
+    "url": "https://jiazhen-code.github.io/about.me/blog/counting-under-conflict/",
+    "table": "counting-under-conflict.csv",
+    "paper": "https://arxiv.org/pdf/2403.11116#page=7",
+    "locator": "Table 6 · PhD-base and PhD-icc"
+  },
+  {
+    "title": "Four models tied on POPE. How far apart were they on PhD?",
+    "url": "https://jiazhen-code.github.io/about.me/blog/beyond-pope/",
+    "table": "beyond-pope.csv",
+    "paper": "https://arxiv.org/pdf/2403.11116#page=6",
+    "locator": "Table 5 · full-set evaluation"
+  },
+  {
+    "title": "Why an always-yes model gets zero on the PhD Index",
+    "url": "https://jiazhen-code.github.io/about.me/blog/yes-no-recall/",
+    "table": "yes-no-recall.csv",
+    "paper": "https://arxiv.org/pdf/2403.11116#page=6",
+    "locator": "Section 3 · metric definition and Table 4"
+  },
+  {
+    "title": "Does segmentation training preserve visual question answering?",
+    "url": "https://jiazhen-code.github.io/about.me/blog/segmentation-and-vqa/",
+    "table": "segmentation-and-vqa.csv",
+    "paper": "https://arxiv.org/html/2512.00395v1",
+    "locator": "Table 5 · joint training and validation"
+  },
+  {
+    "title": "Two ways to reach 0.9 seconds in a segmentation pipeline",
+    "url": "https://jiazhen-code.github.io/about.me/blog/mask-latency/",
+    "table": "mask-latency.csv",
+    "paper": "https://arxiv.org/html/2512.00395v1",
+    "locator": "Table 6 and Figure S1 · single-object RES"
+  },
+  {
+    "title": "What helps parallel mask prediction beyond decoding all patches at once?",
+    "url": "https://jiazhen-code.github.io/about.me/blog/parallel-mask-ablation/",
+    "table": "parallel-mask-ablation.csv",
+    "paper": "https://arxiv.org/html/2512.00395v1",
+    "locator": "Table 6 · architectural ablations"
+  },
+  {
+    "title": "How can one MLLM separate two instances with the same label?",
+    "url": "https://jiazhen-code.github.io/about.me/blog/instance-or-semantic/",
+    "table": "instance-or-semantic.csv",
+    "paper": "https://arxiv.org/abs/2608.02791",
+    "locator": "Released STAMPlus-2B · target list and decoding protocol"
+  },
+  {
+    "title": "How much segmentation can a frozen vision-language model support?",
+    "url": "https://jiazhen-code.github.io/about.me/blog/frozen-backbone/",
+    "table": "frozen-backbone.csv",
+    "paper": "https://doi.org/10.1007/s11263-026-03118-1",
+    "locator": "IJCV · Sections 4.2–4.3 and Table 3"
+  },
+  {
+    "title": "When does a second crop help small-object reasoning segmentation?",
+    "url": "https://jiazhen-code.github.io/about.me/blog/small-object-crops/",
+    "table": "small-object-crops.csv",
+    "paper": "https://doi.org/10.1007/s11263-026-03118-1",
+    "locator": "IJCV · Table 10 · 140 short-query cases"
+  },
+  {
+    "title": "When should a small VLM switch from GRPO to supervised training?",
+    "url": "https://jiazhen-code.github.io/about.me/blog/grpo-zero-rewards/",
+    "table": "grpo-zero-rewards.csv",
+    "paper": "https://arxiv.org/pdf/2506.23061#page=8",
+    "locator": "Equation 6 and Table 1b · ChartQA"
+  },
+  {
+    "title": "Does better supervision close the gap between SFT and dynamic training?",
+    "url": "https://jiazhen-code.github.io/about.me/blog/trace-quality/",
+    "table": "trace-quality.csv",
+    "paper": "https://arxiv.org/pdf/2506.23061#page=8",
+    "locator": "Table 1a · LLaVA-OV-S on ChartQA"
+  }
+]

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How can one MLLM separate two instances with the same label? | Jiazhen Liu</title><meta name="description" content="Two targets can have the same category name and different masks. STAMPlus represents them as separate entries in a target list. Reading the result requires both the generated list and the class map."><link rel="canonical" href="https://jiazhen-code.github.io/about.me/blog/instance-or-semantic/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How can one MLLM separate two instances with the same label?", "description": "Two targets can have the same category name and different masks. STAMPlus represents them as separate entries in a target list. Reading the result requires both the generated list and the class map.", "author": {"@type": "Person", "name": "Jiazhen Liu", "url": "https://jiazhen-code.github.io/about.me/"}, "citation": "https://arxiv.org/abs/2608.02791", "url": "https://jiazhen-code.github.io/about.me/blog/instance-or-semantic/"}</script>
+<style>*{box-sizing:border-box}body{background:#faf9f5;color:#182f30;margin:0;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:920px;margin:auto;padding:34px 5% 80px}a{color:#046960;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}nav,.meta,small,footer{font:600 13px/1.6 system-ui,sans-serif;letter-spacing:.025em;color:#496661}nav{border-top:4px solid #095e56;padding:14px 0;display:flex;flex-wrap:wrap;gap:18px}h1,h2,h3{line-height:1.16;letter-spacing:-.025em}h1{font-family:Georgia,serif;font-size:clamp(33px,5.2vw,53px);font-weight:500;margin:18px 0}h2{font-size:24px;margin:34px 0 13px}p{margin:14px 0}.lead{font:21px/1.55 Georgia,serif;color:#125e56;border-left:3px solid #cd8048;padding-left:20px;margin:25px 0}header{margin-top:28px}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;background:white}th,td{padding:11px 13px;border-bottom:1px solid #d4dfdb;text-align:right}th{background:#144d49;color:white}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#eef5f2}.scroll{overflow:auto}pre{background:#143635;color:#effdf6;border-radius:8px;padding:17px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}footer,section,details{padding:17px 0;border-top:1px solid #c3d3ce;margin-top:20px}footer a{display:inline-block;margin-right:14px}section h2{margin-top:6px}section a{text-decoration:none}summary{font-weight:650;cursor:pointer}summary:hover,a:hover{color:#ab5526}summary{display:flex;gap:16px;align-items:baseline}summary:before{content:"+";color:#ae551f}details[open]>summary:before{content:"−"}details article{padding:8px 3%}details h1{font-size:31px}code{overflow-wrap:anywhere}article{max-width:760px;margin:auto}.review h1{font-family:system-ui,sans-serif;font-weight:650}.review .lead{font-family:inherit;font-size:17px}ul{padding-left:22px}button{cursor:pointer}</style></head><body><main><nav><a href="../index.html">Research notes</a><a href="https://jiazhen-code.github.io/about.me/">Jiazhen Liu</a></nav><article><header><small>07　/　STAMPlus · Preprint　/　Jiazhen Liu</small><h1>How can one MLLM separate two instances with the same label?</h1><div class="lead">Two targets can have the same category name and different masks. STAMPlus represents them as separate entries in a target list. Reading the result requires both the generated list and the class map.</div></header><p>Imagine two bicycles parked together. A request for all bicycle pixels may be satisfied by their union. A request for an outline around each bicycle requires preserving the two identities, even if the outlines touch.</p>
+<p><a href="https://arxiv.org/abs/2608.02791">STAMPlus</a> first generates a structured list. The released 2B implementation then assigns visual positions to entries in that list in a parallel mask stage. Class zero is background. In the released format, the first listed instance uses class 1, the second uses class 2, and so on.</p>
+<h2 id="a-worked-decoding-example">A worked decoding example</h2>
+<p>This toy map illustrates the convention. It is not an output from a model run.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Map position</th>
+<th>Predicted class</th>
+<th>Entry in this example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Top left</td>
+<td>1</td>
+<td>Bicycle near the wall</td>
+</tr>
+<tr class="even">
+<td>Top right</td>
+<td>2</td>
+<td>Bicycle near the gate</td>
+</tr>
+<tr class="odd">
+<td>Bottom left</td>
+<td>0</td>
+<td>Background</td>
+</tr>
+<tr class="even">
+<td>Bottom right</td>
+<td>2</td>
+<td>Bicycle near the gate</td>
+</tr>
+</tbody>
+</table></div>
+<p>For an instance request, extract class 1 and class 2 separately. For a binary request that includes both targets, take their union. Once the union has been saved on its own, the original identities may be impossible to recover.</p>
+<h2 id="diagnose-a-missing-instance">Diagnose a missing instance</h2>
+<p>Inspect the generated list before inspecting contours. If the list contains only one bicycle, the second bicycle has no dedicated class. If both entries exist but one receives no pixels, inspect the class map before and after refinement. Those failures call for different fixes.</p>
+<p>The <a href="https://github.com/HKUST-LongGroup/STAMPlus">released code</a> evaluates MUSE with one-to-one matching. For open-vocabulary semantic evaluation it uses the full class vocabulary and mIoU. Only mask prediction is parallel. Text generation still takes time.</p>
+<footer>Source · <a href="https://arxiv.org/abs/2608.02791">STAMPlus</a> Released STAMPlus-2B · target list and decoding protocol<br><a href="https://github.com/HKUST-LongGroup/STAMPlus">Code</a><a href="https://jiazhen-code.github.io/about.me/papers/stamplus/">Paper and BibTeX</a></footer><a href="../data/instance-or-semantic.csv">Download table · CSV</a></article></main></body></html>

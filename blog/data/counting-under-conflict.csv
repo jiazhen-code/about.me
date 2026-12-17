@@ -1,0 +1,6 @@
+Task,LLaVA-OneVision,Molmo,source,locator,type
+Object,-0.048,+0.022,https://arxiv.org/pdf/2403.11116#page=7,Table 6 · PhD-base and PhD-icc,reported or derived
+Attribute,-0.185,-0.286,https://arxiv.org/pdf/2403.11116#page=7,Table 6 · PhD-base and PhD-icc,reported or derived
+Sentiment,-0.187,+0.021,https://arxiv.org/pdf/2403.11116#page=7,Table 6 · PhD-base and PhD-icc,reported or derived
+Position,-0.119,-0.043,https://arxiv.org/pdf/2403.11116#page=7,Table 6 · PhD-base and PhD-icc,reported or derived
+Counting,-0.207,-0.377,https://arxiv.org/pdf/2403.11116#page=7,Table 6 · PhD-base and PhD-icc,reported or derived

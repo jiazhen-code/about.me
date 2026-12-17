@@ -1,0 +1,3 @@
+Frozen backbone,Full image,Second crop,Change,source,locator,type
+LLaVA-1.5-7B,40.8,43.9,+3.1,https://doi.org/10.1007/s11263-026-03118-1,IJCV · Table 10 · 140 short-query cases,reported or derived
+LLaVA-OV-7B,37.0,44.3,+7.3,https://doi.org/10.1007/s11263-026-03118-1,IJCV · Table 10 · 140 short-query cases,reported or derived

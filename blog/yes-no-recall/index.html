@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why an always-yes model gets zero on the PhD Index | Jiazhen Liu</title><meta name="description" content="A model can get half of a balanced yes/no test right without looking at the image. The PhD Index assigns that constant predictor zero by combining the two answer-class recalls."><link rel="canonical" href="https://jiazhen-code.github.io/about.me/blog/yes-no-recall/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why an always-yes model gets zero on the PhD Index", "description": "A model can get half of a balanced yes/no test right without looking at the image. The PhD Index assigns that constant predictor zero by combining the two answer-class recalls.", "author": {"@type": "Person", "name": "Jiazhen Liu", "url": "https://jiazhen-code.github.io/about.me/"}, "citation": "https://arxiv.org/pdf/2403.11116#page=6", "url": "https://jiazhen-code.github.io/about.me/blog/yes-no-recall/"}</script>
+<style>*{box-sizing:border-box}body{background:#faf9f5;color:#182f30;margin:0;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:920px;margin:auto;padding:34px 5% 80px}a{color:#046960;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}nav,.meta,small,footer{font:600 13px/1.6 system-ui,sans-serif;letter-spacing:.025em;color:#496661}nav{border-top:4px solid #095e56;padding:14px 0;display:flex;flex-wrap:wrap;gap:18px}h1,h2,h3{line-height:1.16;letter-spacing:-.025em}h1{font-family:Georgia,serif;font-size:clamp(33px,5.2vw,53px);font-weight:500;margin:18px 0}h2{font-size:24px;margin:34px 0 13px}p{margin:14px 0}.lead{font:21px/1.55 Georgia,serif;color:#125e56;border-left:3px solid #cd8048;padding-left:20px;margin:25px 0}header{margin-top:28px}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;background:white}th,td{padding:11px 13px;border-bottom:1px solid #d4dfdb;text-align:right}th{background:#144d49;color:white}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#eef5f2}.scroll{overflow:auto}pre{background:#143635;color:#effdf6;border-radius:8px;padding:17px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}footer,section,details{padding:17px 0;border-top:1px solid #c3d3ce;margin-top:20px}footer a{display:inline-block;margin-right:14px}section h2{margin-top:6px}section a{text-decoration:none}summary{font-weight:650;cursor:pointer}summary:hover,a:hover{color:#ab5526}summary{display:flex;gap:16px;align-items:baseline}summary:before{content:"+";color:#ae551f}details[open]>summary:before{content:"−"}details article{padding:8px 3%}details h1{font-size:31px}code{overflow-wrap:anywhere}article{max-width:760px;margin:auto}.review h1{font-family:system-ui,sans-serif;font-weight:650}.review .lead{font-family:inherit;font-size:17px}ul{padding-left:22px}button{cursor:pointer}</style></head><body><main><nav><a href="../index.html">Research notes</a><a href="https://jiazhen-code.github.io/about.me/">Jiazhen Liu</a></nav><article><header><small>03　/　PhD · CVPR 2025　/　Jiazhen Liu</small><h1>Why an always-yes model gets zero on the PhD Index</h1><div class="lead">A model can get half of a balanced yes/no test right without looking at the image. The PhD Index assigns that constant predictor zero by combining the two answer-class recalls.</div></header><p>Let Y denote recall on questions whose gold answer is yes. Let N denote recall on questions whose gold answer is no. For a set containing both labels, the index equals 2YN/(Y + N). If both recalls are zero, use zero.</p>
+<p>A small thought experiment shows what the metric rewards. Each model below answers 100 yes questions and 100 no questions. These are illustrative counts, not model runs.</p>
+<h2 id="identical-accuracy-can-hide-very-different-behavior">Identical accuracy can hide very different behavior</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Correct yes</th>
+<th>Correct no</th>
+<th>Accuracy</th>
+<th>PhD Index</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>100</td>
+<td>0</td>
+<td>0.50</td>
+<td>0.000</td>
+</tr>
+<tr class="even">
+<td>50</td>
+<td>50</td>
+<td>0.50</td>
+<td>0.500</td>
+</tr>
+<tr class="odd">
+<td>100</td>
+<td>50</td>
+<td>0.75</td>
+<td>0.667</td>
+</tr>
+<tr class="even">
+<td>75</td>
+<td>75</td>
+<td>0.75</td>
+<td>0.750</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 75% accuracy, improving the weaker recall while giving up the same number of correct answers on the stronger side raises the index. A change in answer bias can therefore change the index even when accuracy stays fixed.</p>
+<h2 id="three-checks-before-comparing-scores">Three checks before comparing scores</h2>
+<p>First, keep the yes and no versions of a question together when subsampling. Second, record invalid outputs before any answer normalization. Third, decide whether the goal is a pooled score or a task average. Pooling counts and averaging harmonic means produce different quantities.</p>
+<p>If a subset has only one gold class, one of the recalls is undefined. The companion scorer returns null in that case. It flags non-binary predictions and counts them as incorrect. Those are explicit implementation choices for the example. Keep the answer parser fixed when comparing models.</p>
+<footer>Source · <a href="https://arxiv.org/pdf/2403.11116#page=6">PhD</a> Section 3 · metric definition and Table 4<br><a href="https://github.com/jiazhen-code/PhD">Code</a><a href="https://jiazhen-code.github.io/about.me/papers/phd/">Paper and BibTeX</a></footer><a href="../data/yes-no-recall.csv">Download table · CSV</a></article></main></body></html>

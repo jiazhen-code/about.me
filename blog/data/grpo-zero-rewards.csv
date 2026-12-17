@@ -1,0 +1,5 @@
+Selection strategy,Score,source,locator,type
+Threshold 0.5,52.4,https://arxiv.org/pdf/2506.23061#page=8,Equation 6 and Table 1b · ChartQA,reported or derived
+Threshold 0.8,64.1,https://arxiv.org/pdf/2506.23061#page=8,Equation 6 and Table 1b · ChartQA,reported or derived
+Threshold 0.9,63.4,https://arxiv.org/pdf/2506.23061#page=8,Equation 6 and Table 1b · ChartQA,reported or derived
+DyME binary switch,64.9,https://arxiv.org/pdf/2506.23061#page=8,Equation 6 and Table 1b · ChartQA,reported or derived

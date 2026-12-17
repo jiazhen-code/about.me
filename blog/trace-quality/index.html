@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does better supervision close the gap between SFT and dynamic training? | Jiazhen Liu</title><meta name="description" content="On ChartQA, the gap between Pure DyME and SFT was 11.4, 7.1 and 6.9 points across the three trace conditions. Both methods scored higher with the highest-rated traces."><link rel="canonical" href="https://jiazhen-code.github.io/about.me/blog/trace-quality/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Does better supervision close the gap between SFT and dynamic training?", "description": "On ChartQA, the gap between Pure DyME and SFT was 11.4, 7.1 and 6.9 points across the three trace conditions. Both methods scored higher with the highest-rated traces.", "author": {"@type": "Person", "name": "Jiazhen Liu", "url": "https://jiazhen-code.github.io/about.me/"}, "citation": "https://arxiv.org/pdf/2506.23061#page=8", "url": "https://jiazhen-code.github.io/about.me/blog/trace-quality/"}</script>
+<style>*{box-sizing:border-box}body{background:#faf9f5;color:#182f30;margin:0;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:920px;margin:auto;padding:34px 5% 80px}a{color:#046960;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}nav,.meta,small,footer{font:600 13px/1.6 system-ui,sans-serif;letter-spacing:.025em;color:#496661}nav{border-top:4px solid #095e56;padding:14px 0;display:flex;flex-wrap:wrap;gap:18px}h1,h2,h3{line-height:1.16;letter-spacing:-.025em}h1{font-family:Georgia,serif;font-size:clamp(33px,5.2vw,53px);font-weight:500;margin:18px 0}h2{font-size:24px;margin:34px 0 13px}p{margin:14px 0}.lead{font:21px/1.55 Georgia,serif;color:#125e56;border-left:3px solid #cd8048;padding-left:20px;margin:25px 0}header{margin-top:28px}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;background:white}th,td{padding:11px 13px;border-bottom:1px solid #d4dfdb;text-align:right}th{background:#144d49;color:white}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#eef5f2}.scroll{overflow:auto}pre{background:#143635;color:#effdf6;border-radius:8px;padding:17px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}footer,section,details{padding:17px 0;border-top:1px solid #c3d3ce;margin-top:20px}footer a{display:inline-block;margin-right:14px}section h2{margin-top:6px}section a{text-decoration:none}summary{font-weight:650;cursor:pointer}summary:hover,a:hover{color:#ab5526}summary{display:flex;gap:16px;align-items:baseline}summary:before{content:"+";color:#ae551f}details[open]>summary:before{content:"−"}details article{padding:8px 3%}details h1{font-size:31px}code{overflow-wrap:anywhere}article{max-width:760px;margin:auto}.review h1{font-family:system-ui,sans-serif;font-weight:650}.review .lead{font-family:inherit;font-size:17px}ul{padding-left:22px}button{cursor:pointer}</style></head><body><main><nav><a href="../index.html">Research notes</a><a href="https://jiazhen-code.github.io/about.me/">Jiazhen Liu</a></nav><article><header><small>11　/　DyME · ICLR 2026　/　Jiazhen Liu</small><h1>Does better supervision close the gap between SFT and dynamic training?</h1><div class="lead">On ChartQA, the gap between Pure DyME and SFT was 11.4, 7.1 and 6.9 points across the three trace conditions. Both methods scored higher with the highest-rated traces.</div></header><p>Improving teacher traces and changing the student update rule are two distinct interventions. <a href="https://arxiv.org/abs/2506.23061">DyME</a> evaluates them in a controlled comparison using the 0.5B LLaVA-OV-S model and prepared supervision. The metric is relaxed correctness on ChartQA, which allows a 5% tolerance for numerical answers.</p>
+<p>The three conditions differ in structure and length. The medium and high conditions also use different generators. Treating them as a pure manipulation of reasoning quality would overstate what this experiment identifies.</p>
+<h2 id="compare-training-rules-within-each-column">Compare training rules within each column</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Training rule</th>
+<th>Low</th>
+<th>Medium</th>
+<th>High</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SFT</td>
+<td>50.5</td>
+<td>57.8</td>
+<td>61.6</td>
+</tr>
+<tr class="even">
+<td>Two-stage</td>
+<td>57.6</td>
+<td>59.9</td>
+<td>54.5</td>
+</tr>
+<tr class="odd">
+<td>Two-stage with KL</td>
+<td>55.4</td>
+<td>60.8</td>
+<td>62.7</td>
+</tr>
+<tr class="even">
+<td>Pure DyME</td>
+<td>61.9</td>
+<td>64.9</td>
+<td>68.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>From low to high, SFT increases by 11.1 points and Pure DyME by 6.6. The stronger traces narrow the gap, but the highest SFT score remains below Pure DyME in the matched condition. The plain two-stage result actually declines from medium to high. A more elaborate teacher trace need not translate into a better student under every schedule.</p>
+<h2 id="which-comparison-answers-the-training-question">Which comparison answers the training question?</h2>
+<p>To isolate the switching strategy, start with Table 1a. For the effect of the entire training system, use the full pipeline experiments separately. Mixing those settings would attribute improvements from visual supervision to the switch alone.</p>
+<p>A useful follow-up would hold the teacher model and trace length fixed while varying only the structure of the reasoning traces.</p>
+<footer>Source · <a href="https://arxiv.org/pdf/2506.23061#page=8">DyME</a> Table 1a · LLaVA-OV-S on ChartQA<br><a href="https://github.com/HKUST-LongGroup/DyME">Code</a><a href="https://jiazhen-code.github.io/about.me/papers/dyme/">Paper and BibTeX</a></footer><a href="../data/trace-quality.csv">Download table · CSV</a></article></main></body></html>

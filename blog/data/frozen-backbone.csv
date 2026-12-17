@@ -1,0 +1,4 @@
+SAM variant,ReasonSeg test cIoU,Gap to ViT-H,source,locator,type
+ViT-B,52.8,4.5,https://doi.org/10.1007/s11263-026-03118-1,IJCV · Sections 4.2–4.3 and Table 3,reported or derived
+ViT-L,55.4,1.9,https://doi.org/10.1007/s11263-026-03118-1,IJCV · Sections 4.2–4.3 and Table 3,reported or derived
+ViT-H,57.3,0.0,https://doi.org/10.1007/s11263-026-03118-1,IJCV · Sections 4.2–4.3 and Table 3,reported or derived

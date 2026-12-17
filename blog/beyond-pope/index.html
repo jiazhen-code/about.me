@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four models tied on POPE. How far apart were they on PhD? | Jiazhen Liu</title><meta name="description" content="Four models scored 0.83 at the reported precision on adversarial POPE. Their PhD indices spanned 0.373 to 0.488. The difference is useful when deciding which second test to run."><link rel="canonical" href="https://jiazhen-code.github.io/about.me/blog/beyond-pope/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Four models tied on POPE. How far apart were they on PhD?", "description": "Four models scored 0.83 at the reported precision on adversarial POPE. Their PhD indices spanned 0.373 to 0.488. The difference is useful when deciding which second test to run.", "author": {"@type": "Person", "name": "Jiazhen Liu", "url": "https://jiazhen-code.github.io/about.me/"}, "citation": "https://arxiv.org/pdf/2403.11116#page=6", "url": "https://jiazhen-code.github.io/about.me/blog/beyond-pope/"}</script>
+<style>*{box-sizing:border-box}body{background:#faf9f5;color:#182f30;margin:0;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:920px;margin:auto;padding:34px 5% 80px}a{color:#046960;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}nav,.meta,small,footer{font:600 13px/1.6 system-ui,sans-serif;letter-spacing:.025em;color:#496661}nav{border-top:4px solid #095e56;padding:14px 0;display:flex;flex-wrap:wrap;gap:18px}h1,h2,h3{line-height:1.16;letter-spacing:-.025em}h1{font-family:Georgia,serif;font-size:clamp(33px,5.2vw,53px);font-weight:500;margin:18px 0}h2{font-size:24px;margin:34px 0 13px}p{margin:14px 0}.lead{font:21px/1.55 Georgia,serif;color:#125e56;border-left:3px solid #cd8048;padding-left:20px;margin:25px 0}header{margin-top:28px}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;background:white}th,td{padding:11px 13px;border-bottom:1px solid #d4dfdb;text-align:right}th{background:#144d49;color:white}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#eef5f2}.scroll{overflow:auto}pre{background:#143635;color:#effdf6;border-radius:8px;padding:17px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}footer,section,details{padding:17px 0;border-top:1px solid #c3d3ce;margin-top:20px}footer a{display:inline-block;margin-right:14px}section h2{margin-top:6px}section a{text-decoration:none}summary{font-weight:650;cursor:pointer}summary:hover,a:hover{color:#ab5526}summary{display:flex;gap:16px;align-items:baseline}summary:before{content:"+";color:#ae551f}details[open]>summary:before{content:"−"}details article{padding:8px 3%}details h1{font-size:31px}code{overflow-wrap:anywhere}article{max-width:760px;margin:auto}.review h1{font-family:system-ui,sans-serif;font-weight:650}.review .lead{font-family:inherit;font-size:17px}ul{padding-left:22px}button{cursor:pointer}</style></head><body><main><nav><a href="../index.html">Research notes</a><a href="https://jiazhen-code.github.io/about.me/">Jiazhen Liu</a></nav><article><header><small>02　/　PhD · CVPR 2025　/　Jiazhen Liu</small><h1>Four models tied on POPE. How far apart were they on PhD?</h1><div class="lead">Four models scored 0.83 at the reported precision on adversarial POPE. Their PhD indices spanned 0.373 to 0.488. The difference is useful when deciding which second test to run.</div></header><p>Suppose a model update leaves the object hallucination score unchanged. Is the model also equally reliable when a caption introduces the wrong attribute or when an image violates a common expectation?</p>
+<p><a href="https://arxiv.org/abs/2305.10355">POPE</a> probes whether an object is present. <a href="https://arxiv.org/abs/2403.11116">PhD</a> covers additional tasks and varies the conditions under which the question is asked. The two tests can rank models differently. Table 5 lets us examine the issue without combining results from separate evaluation runs.</p>
+<h2 id="one-slice-of-the-full-set-comparison">One slice of the full-set comparison</h2>
+<p>The selected rows have the same displayed POPE score. The table also includes the discriminative AMBER results from the same comparison.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>POPE</th>
+<th>AMBER</th>
+<th>PhD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen-VL</td>
+<td>0.83</td>
+<td>0.84</td>
+<td>0.488</td>
+</tr>
+<tr class="even">
+<td>LLaVA-1.6-L</td>
+<td>0.83</td>
+<td>0.80</td>
+<td>0.423</td>
+</tr>
+<tr class="odd">
+<td>MiniGPT-v2</td>
+<td>0.83</td>
+<td>0.84</td>
+<td>0.390</td>
+</tr>
+<tr class="even">
+<td>LLaVA-1.6</td>
+<td>0.83</td>
+<td>0.79</td>
+<td>0.373</td>
+</tr>
+</tbody>
+</table></div>
+<p>Qwen-VL and MiniGPT-v2 tie at the printed precision on both POPE and AMBER. Their PhD scores differ by 0.098. This difference is within one metric. Subtracting a model’s POPE score from its PhD score would mix different scales and questions.</p>
+<h2 id="choosing-the-next-test">Choosing the next test</h2>
+<p>If object presence is the deployment concern, a direct object probe is valuable. If users also supply captions or ask about quantities, add a matched comparison under misleading text. Keep the clean condition so that weak visual recognition can be separated from sensitivity to context.</p>
+<p>The four rows are a selected example. They do not establish a benchmark-wide correlation or a statistically significant tie. Table 5 also includes a separate random-2k evaluation, which is excluded here.</p>
+<footer>Source · <a href="https://arxiv.org/pdf/2403.11116#page=6">PhD</a> Table 5 · full-set evaluation<br><a href="https://github.com/jiazhen-code/PhD">Code</a><a href="https://jiazhen-code.github.io/about.me/papers/phd/">Paper and BibTeX</a></footer><a href="../data/beyond-pope.csv">Download table · CSV</a></article></main></body></html>

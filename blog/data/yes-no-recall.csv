@@ -1,0 +1,5 @@
+Correct yes,Correct no,Accuracy,PhD Index,source,locator,type
+100,0,0.50,0.000,https://arxiv.org/pdf/2403.11116#page=6,Section 3 · metric definition and Table 4,illustration
+50,50,0.50,0.500,https://arxiv.org/pdf/2403.11116#page=6,Section 3 · metric definition and Table 4,illustration
+100,50,0.75,0.667,https://arxiv.org/pdf/2403.11116#page=6,Section 3 · metric definition and Table 4,illustration
+75,75,0.75,0.750,https://arxiv.org/pdf/2403.11116#page=6,Section 3 · metric definition and Table 4,illustration

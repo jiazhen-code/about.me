@@ -1,0 +1,5 @@
+Model,POPE,AMBER,PhD,source,locator,type
+Qwen-VL,0.83,0.84,0.488,https://arxiv.org/pdf/2403.11116#page=6,Table 5 · full-set evaluation,reported or derived
+LLaVA-1.6-L,0.83,0.80,0.423,https://arxiv.org/pdf/2403.11116#page=6,Table 5 · full-set evaluation,reported or derived
+MiniGPT-v2,0.83,0.84,0.390,https://arxiv.org/pdf/2403.11116#page=6,Table 5 · full-set evaluation,reported or derived
+LLaVA-1.6,0.83,0.79,0.373,https://arxiv.org/pdf/2403.11116#page=6,Table 5 · full-set evaluation,reported or derived

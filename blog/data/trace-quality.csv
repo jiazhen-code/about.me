@@ -1,0 +1,5 @@
+Training rule,Low,Medium,High,source,locator,type
+SFT,50.5,57.8,61.6,https://arxiv.org/pdf/2506.23061#page=8,Table 1a · LLaVA-OV-S on ChartQA,reported or derived
+Two-stage,57.6,59.9,54.5,https://arxiv.org/pdf/2506.23061#page=8,Table 1a · LLaVA-OV-S on ChartQA,reported or derived
+Two-stage with KL,55.4,60.8,62.7,https://arxiv.org/pdf/2506.23061#page=8,Table 1a · LLaVA-OV-S on ChartQA,reported or derived
+Pure DyME,61.9,64.9,68.5,https://arxiv.org/pdf/2506.23061#page=8,Table 1a · LLaVA-OV-S on ChartQA,reported or derived

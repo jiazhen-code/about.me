@@ -1,0 +1,5 @@
+Map position,Predicted class,Entry in this example,source,locator,type
+Top left,1,Bicycle near the wall,https://arxiv.org/abs/2608.02791,Released STAMPlus-2B · target list and decoding protocol,illustration
+Top right,2,Bicycle near the gate,https://arxiv.org/abs/2608.02791,Released STAMPlus-2B · target list and decoding protocol,illustration
+Bottom left,0,Background,https://arxiv.org/abs/2608.02791,Released STAMPlus-2B · target list and decoding protocol,illustration
+Bottom right,2,Bicycle near the gate,https://arxiv.org/abs/2608.02791,Released STAMPlus-2B · target list and decoding protocol,illustration
