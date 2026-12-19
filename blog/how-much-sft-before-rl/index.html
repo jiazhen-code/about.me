@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Much SFT Is Enough Before RL? Lessons from Training Reasoning Models | Jiazhen Liu</title>
+<meta name="description" content="DyME uses verified rollouts to decide which prompts still need supervised fine-tuning. This avoids choosing a single SFT checkpoint for the switch to GRPO.">
+<link rel="canonical" href="https://jiazhen-code.github.io/about.me/blog/how-much-sft-before-rl/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How Much SFT Is Enough Before RL? Lessons from Training Reasoning Models","description":"DyME uses verified rollouts to decide which prompts still need supervised fine-tuning. This avoids choosing a single SFT checkpoint for the switch to GRPO.","author":{"@type":"Person","name":"Jiazhen Liu","url":"https://jiazhen-code.github.io/about.me/"},"citation":"https://arxiv.org/abs/2506.23061","url":"https://jiazhen-code.github.io/about.me/blog/how-much-sft-before-rl/","datePublished":"2026-12-19"}</script>
+<style>*{box-sizing:border-box}body{background:#faf9f5;color:#182f30;margin:0;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:920px;margin:auto;padding:34px 5% 80px}a{color:#046960;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}nav,.meta,small,footer{font:600 13px/1.6 system-ui,sans-serif;letter-spacing:.025em;color:#496661}nav{border-top:4px solid #095e56;padding:14px 0;display:flex;flex-wrap:wrap;gap:18px}h1,h2,h3{line-height:1.16;letter-spacing:-.025em}h1{font-family:Georgia,serif;font-size:clamp(33px,5.2vw,53px);font-weight:500;margin:18px 0}h2{font-size:24px;margin:34px 0 13px}p{margin:14px 0}.lead{font:21px/1.55 Georgia,serif;color:#125e56;border-left:3px solid #cd8048;padding-left:20px;margin:25px 0}header{margin-top:28px}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;background:white}th,td{padding:11px 13px;border-bottom:1px solid #d4dfdb;text-align:right}th{background:#144d49;color:white}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#eef5f2}.scroll{overflow:auto}pre{background:#143635;color:#effdf6;border-radius:8px;padding:17px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}footer,section,details{padding:17px 0;border-top:1px solid #c3d3ce;margin-top:20px}footer a{display:inline-block;margin-right:14px}section h2{margin-top:6px}section a{text-decoration:none}summary{font-weight:650;cursor:pointer}summary:hover,a:hover{color:#ab5526}summary{display:flex;gap:16px;align-items:baseline}summary:before{content:"+";color:#ae551f}details[open]>summary:before{content:"−"}details article{padding:8px 3%}details h1{font-size:31px}code{overflow-wrap:anywhere}article{max-width:760px;margin:auto}.review h1{font-family:system-ui,sans-serif;font-weight:650}.review .lead{font-family:inherit;font-size:17px}ul{padding-left:22px}button{cursor:pointer}</style></head><body><main><nav><a href="../index.html">Research notes</a><a href="https://jiazhen-code.github.io/about.me/">Jiazhen Liu</a></nav><article>
+<header><small>12　/　DyME · ICLR 2026　/　Jiazhen Liu　/　<time datetime="2026-12-19">19 Dec 2026</time></small>
+<h1>How Much SFT Is Enough Before RL? Lessons from Training Reasoning Models</h1>
+<p class="lead">When I have several supervised checkpoints, I keep coming back to the same question. Which one should I use to start reinforcement learning? With DyME, I can make a smaller decision each time I sample responses. Which prompts still need a demonstration?</p></header>
+<h2>One checkpoint, two different problems</h2>
+<p>Imagine a chart showing sales of 80 units in April and 100 in May. I ask the same model two questions about that chart and sample four answers for each. This is a worked example.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Question</th><th scope="col">Sampled answers</th><th scope="col">Correct</th><th scope="col">Update</th></tr></thead>
+<tbody><tr><td>How many units sold in May?</td><td>100, 80, 100, 100</td><td>3 of 4</td><td>GRPO</td></tr>
+<tr><td>By what percentage did sales increase?</td><td>20%, 20%, 10%, 80%</td><td>0 of 4</td><td>SFT</td></tr></tbody>
+</table></div>
+<p>On the first question, a verifier can already distinguish a correct response from an incorrect one. On the second, all four answers receive zero credit. A demonstration can show exactly where the denominator comes from. The increase is 20 units, and April is the starting point, so the answer is (100 − 80) / 80 = 25%.</p>
+<p>A fixed switch from supervised fine-tuning (SFT) to reinforcement learning (RL) puts both questions on the same schedule. Switch early, and the second group may give the model no useful correctness signal. Extend SFT for the whole batch, and the first question keeps getting a demonstration even though the model can already learn from its own attempts. For a small model, extended imitation can also reinforce rigid response patterns.</p>
+<h2>How DyME chooses an update</h2>
+<p>In <a href="https://jiazhen-code.github.io/about.me/papers/dyme/">DyME</a>, we use the current model’s answers to decide how to train on each prompt. Here is the decision rule for pure DyME, including the all-correct case in the <a href="https://github.com/HKUST-LongGroup/DyME/blob/84feb66a30879cdc23871c18e6227a66f5cf73bf/trainer/DyMETrainer.py#L652-L699">released trainer</a>.</p>
+<pre><code>for prompt in batch:
+    answers = sample(model, prompt, k)
+    hits = sum(verify(prompt, a) for a in answers)
+    if hits == 0:
+        use_sft(prompt, reference[prompt])
+    elif hits &lt; k:
+        use_grpo(prompt, answers)
+    else:
+        set_group_advantages_to_zero(prompt)</code></pre>
+<p>Suppose the next four answers to the percentage question are 20%, 25%, 20% and 25%. The group now has a useful reward difference, so DyME selects Group Relative Policy Optimization (GRPO). If a later group fails every attempt, the prompt can receive supervision again. One successful sample never permanently graduates a prompt from SFT.</p>
+<p><a href="https://arxiv.org/pdf/2506.23061#page=18">Figure S2</a> shows what this looks like over a training run. The relative contribution of supervision generally declines, with fluctuations between steps. The curve reflects the model’s sampled answers. We did not prescribe a decay schedule.</p>
+<h2>What did we gain over two-stage training?</h2>
+<p>We trained LLaVA-OV-S (0.5B) on ChartQA with three levels of reasoning-trace quality. The numbers below are relaxed correctness scores (%). For the two-stage baseline, I took the highest reported score across runs with and without a KL penalty. Both baselines use their best reported epoch from 1, 3, 5 and 10. Pure DyME uses its final score.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Trace quality</th><th scope="col">Best SFT</th><th scope="col">Best two-stage</th><th scope="col">Final pure DyME</th></tr></thead>
+<tbody>
+<tr><td>Low</td><td>50.5</td><td>57.6</td><td><strong>61.9</strong></td></tr>
+<tr><td>Medium</td><td>57.8</td><td>60.8</td><td><strong>64.9</strong></td></tr>
+<tr><td>High</td><td>61.6</td><td>62.7</td><td><strong>68.5</strong></td></tr>
+</tbody></table></div>
+<p>With medium-quality traces, two-stage training peaked at 59.9 without the KL penalty and 60.8 with it. Pure DyME reached 64.9, a gain of 4.1 percentage points over the stronger result. The full trajectories in <a href="https://arxiv.org/pdf/2506.23061#page=19">Table S5</a> show why the choice of checkpoint matters. For the run without KL, the score fell from 59.9 at epoch 1 to 53.1 at epoch 10.</p>
+<p>Those epochs are evaluation checkpoints. The table does not isolate the effect of changing only the length of the SFT warm-up. What it supports is a narrower result. In these experiments, a per-prompt rule outperformed the evaluated two-stage baselines without requiring a single global handoff from SFT to RL.</p>
+<h2>When I would use this rule</h2>
+<p>I would start by logging three fractions on a representative batch. How many prompts have no correct answers, how many have a mix, and how many are entirely correct? A batch with 50% accuracy could consist entirely of mixed groups. It could also split evenly between all-correct and all-wrong groups. Only the first batch gives GRPO a correctness contrast within every group.</p>
+<p>DyME is useful when different prompts need different feedback, you have reliable supervised targets, and you can verify sampled answers. Check the verifier before trusting the split. For example, if it rejects “0.25” even when the task accepts that form of “25%”, the model can receive unnecessary supervision. The number of samples per prompt also matters. More attempts give the model more chances to produce at least one correct answer.</p>
+<p>I still use held-out performance to decide when to end training. The decision DyME removes is when to end SFT for <em>every prompt at once</em>.</p>
+<footer>Jiazhen Liu, Yuchuan Deng and Long Chen. <a href="https://arxiv.org/abs/2506.23061">Empowering Small VLMs to Think with Dynamic Memorization and Exploration</a> ICLR 2026.<br>
+<a href="https://jiazhen-code.github.io/about.me/papers/dyme/#cite">BibTeX</a><a href="https://github.com/HKUST-LongGroup/DyME">Code</a><a href="https://arxiv.org/pdf/2506.23061#page=5">Equation 6</a><a href="../grpo-zero-rewards/">Zero-reward groups</a><a href="../trace-quality/">Trace quality</a></footer>
+</article></main></body></html>
